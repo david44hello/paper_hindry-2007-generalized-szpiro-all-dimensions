@@ -1,0 +1,1184 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Hindry's (2007) Generalized Szpiro Conjecture Holds in All Dimensions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\frakD}{\mathfrak{D}}
+\newcommand{\frakf}{\mathfrak{f}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\hFal}{h_{\mathrm{Fal}}}
+\newcommand{\hFalt}{h_{\mathrm{Falt}}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Norm}{\mathrm{N}}
+
+\title[Hindry's Generalized Szpiro Conjecture in All Dimensions]{Hindry's (2007) Generalized Szpiro Conjecture Holds in All Dimensions}
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 12, 2026. This version: December 12, 2026.}
+\subjclass[2020]{Primary 11G10, 14G40; Secondary 11G05, 11G50, 14K10, 14K15}
+\keywords{Generalized Szpiro conjecture, Faltings height, abelian varieties, Siegel moduli spaces, truncated Vojta inequality, Arakelov inequality}
+
+\begin{document}
+
+\begin{abstract}
+Building on the bounded-degree truncated Vojta inequality for projective pairs of log general type (OpenAI, December 2026 preprint), we prove Hindry's (2007) generalized Szpiro conjecture in every dimension $g \ge 1$ without assuming semistability. For every number field of degree at most $d$, every $\varepsilon > 0$, and every $g$-dimensional abelian variety of arbitrary reduction type, both the unstable N\'eron and stable Faltings heights are bounded by $(g/2 + \varepsilon)$ times the sum of the normalized field discriminant and normalized log-conductor, up to an additive constant depending only on $g, d, \varepsilon$. This achieves Hindry's conjectured leading slope uniformly in bounded degree and proves the generalized Szpiro conjectures of Gao and Gu (August 2026 preprint). The proof combines Brunebarbe's hyperbolicity and higher-dimensional Arakelov inequality on Siegel moduli spaces with tame different--boundary cancellation, a standalone trace-dual conductor bound for $g \ge 2$, and an analysis of minimal Weierstrass invariants on $\PP^1 \setminus \{0,1,\infty\}$ for $g = 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Szpiro's conjecture for elliptic curves over number fields \cite{Szp90} (\cite[Conjecture~3.1]{Hin07}) predicts that the minimal discriminant is bounded polynomially in the conductor, $\log\Norm_{K/\Q}\Delta_{E/K} \le (6+\varepsilon)\log\Norm_{K/\Q}\frakf_{E/K} + C_\varepsilon$; Frey's stronger height conjecture \cite{Fre89} (\cite[Conjecture~3.2]{Hin07}; see also \cite[\S1]{Pas26}) bounds the Faltings height linearly by the log-conductor with leading coefficient $1/2 + \varepsilon$. In 2007, Marc Hindry \cite[Conjecture~3.4, eq.~(3.21)]{Hin07} formulated the higher-dimensional counterpart for abelian varieties of arbitrary dimension $g \ge 1$ over a fixed number field $K$, without assuming semistable reduction: for every $\varepsilon > 0$, there should exist a constant $C_\varepsilon(g, K) > 0$ such that every $g$-dimensional abelian variety $A/K$ satisfies
+\begin{equation}
+\label{eq:hindry-orig}
+\hFalt(A/K) \;\le\; \left(\frac{g}{2} + \varepsilon\right) \log \Norm_{K/\Q}\frakf_{A/K} + C_\varepsilon(g, K),
+\end{equation}
+where $\hFalt(A/K)$ is the (unstable) N\'eron Faltings height over $K$ in the Deligne normalization (\S\ref{subsec:heights}) and $\frakf_{A/K}$ is the conductor ideal of $A/K$. Notice that \eqref{eq:hindry-orig} omits the normalizing factor $1/[K:\Q]$ on the right-hand side, and Hindry's remark immediately following \cite[(3.21)]{Hin07} notes that varying $K$ over bounded-degree fields requires a field-discriminant term (giving slope $g^2 + \varepsilon$ on $\log|\Disc(K/\Q)|$ via restriction of scalars from $\Q$). Theorem~\ref{thm:hindry-szpiro} below includes the normalizing factor $1/[K:\Q]$ and achieves the sharper uniform slope $g/2 + \varepsilon$ on both the normalized field discriminant and the normalized log-conductor, recovering \eqref{eq:hindry-orig} for every fixed $K$ (with leading slope improved by a factor of $[K:\Q]$ whenever $K \neq \Q$).
+
+Over characteristic-$0$ function fields $K = k(B)$, the geometric analogue of \eqref{eq:hindry-orig} is supplied by Deligne's Arakelov inequality \cite{Del87} (extending Faltings \cite{Fal83a}), which underpins recent 2026 preprints on uniform torsion and canonical height lower bounds over characteristic-$0$ function fields \cite{LY26,GG26,Hua26} (while over $\F_q(T)$, Lin \cite{Lin26} proved uniform torsion boundedness by positive-characteristic methods). Over number fields, however, no consensus unconditional linear generalized Szpiro inequality was known in any dimension $g \ge 1$ (even for elliptic curves, Mochizuki's published IUT claim remains disputed). In particular, in their August 2026 preprint \cite{GG26}, Gao and Gu formulated weaker semistable linear and boundary-height Szpiro conjectures \cite[Conjectures~1.7 and~12.1]{GG26} and deduced uniform torsion and Lang--Silverman bounds over a fixed number field $K$ for semistable abelian varieties---noting in \cite[\S10 and footnote~8]{GG26} that their function-field treatment of tame potentially good reduction extends to number fields whenever semistability is acquired over a tamely ramified extension, while leaving open both generalized Szpiro itself and arbitrary wildly ramified non-semistable reduction over number fields.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  every node/.style={inner sep=1.8pt},
+  openfill/.style={fill=gray!13},
+  newfill/.style={fill=green!50!teal!28},
+  newhatch/.style={pattern=north east lines, pattern color=green!42!black!55},
+  callout/.style={draw=black!55, fill=white, rounded corners=2pt, inner sep=2.4pt, align=center, line width=0.45pt},
+  gcallout/.style={draw=green!45!black, fill=white, rounded corners=2pt, inner sep=2.6pt, align=center, line width=0.65pt}
+]
+
+\node[font=\small\bfseries, anchor=south] at (7.45, 7.82)
+  {Hindry's Generalized Szpiro Conjecture: Asymptotic Slope $\sigma$ Across All Dimensions $g \ge 1$};
+\node[font=\fontsize{6.6}{7.8}\selectfont, text=black!75, anchor=south] at (7.45, 7.42)
+  {Asymptotic slope $\sigma$ vs.\ normalized field discriminant + log-conductor for $g$-dim.\ abelian varieties ($[K:\mathbb{Q}] \le d$, arbitrary reduction)};
+
+\begin{scope}[shift={(0.85, 1.05)}]
+  \node[font=\footnotesize\bfseries, anchor=south] at (2.90, 5.82) {BEFORE (Prior to This Paper)};
+  \node[font=\fontsize{6.5}{7.7}\selectfont\itshape, text=black!70, anchor=south] at (2.90, 5.52)
+    {Open over number fields for every $g \ge 1$};
+
+  \fill[openfill] (0.69, 0) rectangle (5.80, 5.20);
+  \draw[gray!50, line width=0.5pt] (0.69, 0) -- (0.69, 5.20);
+  \draw[gray!45, dashed, line width=0.45pt] (5.80, 0) -- (5.80, 5.20);
+  \draw[gray!45, dashed, line width=0.45pt] (0.69, 5.20) -- (5.80, 5.20);
+
+  \foreach \gx in {2.07, 3.45, 4.83} {
+    \draw[gray!28, dotted, line width=0.45pt] (\gx, 0) -- (\gx, 5.20);
+  }
+  \foreach \sy in {0.867, 1.733, 2.600, 3.467, 4.333} {
+    \draw[gray!28, dotted, line width=0.45pt] (0.69, \sy) -- (5.80, \sy);
+  }
+
+  \draw[black!85, dashed, line width=1.15pt] (0.69, 0.867) -- (5.80, 4.073);
+
+  \fill[white] (0.69, 0.867) circle (2.5pt);
+  \draw[black!85, line width=0.9pt] (0.69, 0.867) circle (2.5pt);
+
+  \node[font=\fontsize{6.3}{7.5}\selectfont\bfseries, text=black!85, sloped, rotate=32.1, anchor=south]
+    at (4.05, 3.06) {Hindry (2007) target $\sigma = g/2$};
+  \node[font=\fontsize{5.0}{6.1}\selectfont, text=black!65, sloped, rotate=32.1, anchor=north]
+    at (3.65, 2.65) {(Deligne 1987, function fields; $g{=}1$ Szpiro)};
+
+  \node[font=\LARGE\bfseries, text=gray!65] at (2.25, 4.70) {?};
+  \node[font=\fontsize{6.5}{7.7}\selectfont, text=black!75, align=center] at (2.25, 4.02)
+    {\textbf{OPEN for all $g \ge 1$}\\ over number fields\\
+     \fontsize{5.0}{6.0}\selectfont ($g{\ge}2$: open even from Vojta)};
+
+  \node[callout, draw=gray!55, font=\fontsize{4.9}{5.9}\selectfont, text=black!80, inner sep=1.9pt, anchor=west] (sz1) at (0.76, 2.74)
+    {$g{=}1$: Szpiro\\ $\Delta \ll N^{6+\varepsilon}$\\ (Vojta/$abc$)};
+  \draw[->, black!70, line width=0.60pt] (1.02, 2.26) -- (0.72, 0.99);
+
+  \node[callout, draw=gray!50, font=\fontsize{5.0}{6.1}\selectfont, text=black!75, anchor=south east]
+    at (5.74, 0.12)
+    {Unconditional $g{=}1$: exp.\ in $\log N$ (Pasten 2026)\\
+     Gao--Gu (Aug 2026) Conjs.\ 1.7 \& 12.1: open};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (6.02, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 5.42);
+
+  \foreach \gx/\glab in {0.69/$1$, 2.07/$2$, 3.45/$3$, 4.83/$4$, 5.55/$\cdots$} {
+    \draw[line width=0.6pt] (\gx, 0) -- (\gx, -0.10);
+    \node[anchor=north, font=\scriptsize] at (\gx, -0.12) {\glab};
+  }
+  \node[anchor=north, font=\scriptsize] at (3.00, -0.48) {Abelian variety dimension $g$};
+
+  \foreach \sy/\slab in {0/$0$, 0.867/$\tfrac{1}{2}$, 1.733/$1$, 2.600/$\tfrac{3}{2}$, 3.467/$2$, 4.333/$\tfrac{5}{2}$, 5.200/$3$} {
+    \draw[line width=0.6pt] (0, \sy) -- (-0.10, \sy);
+    \node[anchor=east, font=\scriptsize] at (-0.12, \sy) {\slab};
+  }
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.56, 2.60) {Asymptotic slope $\sigma$};
+\end{scope}
+
+\draw[->, line width=1.6pt, green!45!black] (7.14, 3.65) -- (7.76, 3.65);
+
+\begin{scope}[shift={(8.38, 1.05)}]
+  \node[font=\footnotesize\bfseries, anchor=south] at (3.12, 5.82) {AFTER (This Paper)};
+  \node[font=\fontsize{6.4}{7.6}\selectfont\itshape, text=green!42!black, anchor=south] at (3.12, 5.52)
+    {Proved for all $\sigma > g/2$, all $g, d \ge 1$ (arbitrary reduction)};
+
+  \fill[openfill] (0.69, 0) -- (5.80, 0) -- (5.80, 4.073) -- (0.69, 0.867) -- cycle;
+
+  \fill[newfill]  (0.69, 0.867) -- (5.80, 4.073) -- (5.80, 5.20) -- (0.69, 5.20) -- cycle;
+  \fill[newhatch] (0.69, 0.867) -- (5.80, 4.073) -- (5.80, 5.20) -- (0.69, 5.20) -- cycle;
+
+  \draw[gray!45, dashed, line width=0.45pt] (5.80, 0) -- (5.80, 5.20);
+  \draw[green!42!black, dashed, line width=0.55pt] (0.69, 5.20) -- (5.80, 5.20);
+
+  \foreach \gx/\gy in {2.07/1.733, 3.45/2.600, 4.83/3.467} {
+    \draw[gray!28, dotted, line width=0.45pt] (\gx, 0) -- (\gx, \gy);
+    \draw[green!45!black, line width=0.80pt] (\gx, \gy) -- (\gx, 5.20);
+  }
+  \draw[gray!50, line width=0.5pt] (0.69, 0) -- (0.69, 0.867);
+  \draw[green!38!black, line width=1.65pt] (0.69, 0.867) -- (0.69, 5.20);
+
+  \draw[green!35!black, line width=1.35pt] (0.69, 0.867) -- (5.80, 4.073);
+  \draw[white, dashed, line width=0.65pt] (0.69, 0.867) -- (5.80, 4.073);
+
+  \foreach \gx/\gy in {0.69/0.867, 2.07/1.733, 3.45/2.600, 4.83/3.467} {
+    \fill[white] (\gx, \gy) circle (2.4pt);
+    \draw[green!35!black, line width=0.95pt] (\gx, \gy) circle (2.4pt);
+  }
+
+  \node[gcallout, font=\fontsize{4.8}{5.8}\selectfont, inner sep=2.0pt, anchor=north] at (3.25, 5.12)
+    {\fontsize{5.9}{7.0}\selectfont\textbf{\color{green!35!black}PROVED for all $\sigma = g/2 + \varepsilon$}\\[1pt]
+     Unstable N\'eron \& stable Faltings heights\\
+     all $g, d \ge 1$; new for $g \ge 2$ (via [OAI26])};
+
+  \node[callout, draw=green!45!black, font=\fontsize{4.7}{5.6}\selectfont, inner sep=1.8pt, anchor=west] (g1box) at (0.88, 2.86)
+    {\textbf{$g{=}1$:} minimal\\ Weierstrass invariants\\ on $\mathbb{P}^1\!\setminus\!\{0,1,\infty\}$};
+  \draw[->, green!38!black, line width=0.70pt] (g1box.west) -- (0.74, 2.86);
+
+  \node[callout, draw=green!45!black, font=\fontsize{4.8}{5.7}\selectfont, inner sep=1.8pt, anchor=west] (g2box) at (1.02, 3.74)
+    {\textbf{$g{\ge}2$:} Siegel moduli +\\ Arakelov slope + N\'eron jump};
+
+  \node[font=\fontsize{6.5}{7.7}\selectfont\bfseries, text=green!30!black, sloped, rotate=32.1, anchor=north]
+    at (3.70, 2.46) {Exact Hindry boundary $\sigma = g/2$};
+
+  \node[font=\fontsize{6.6}{7.8}\selectfont, text=black!68, align=center] at (3.75, 0.85)
+    {\textbf{?} Below $\sigma = g/2$\\ \fontsize{5.4}{6.5}\selectfont optimality open for $g \ge 2$};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (6.02, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 5.42);
+
+  \foreach \gx/\glab in {0.69/$1$, 2.07/$2$, 3.45/$3$, 4.83/$4$, 5.55/$\cdots$} {
+    \draw[line width=0.6pt] (\gx, 0) -- (\gx, -0.10);
+    \node[anchor=north, font=\scriptsize] at (\gx, -0.12) {\glab};
+  }
+  \node[anchor=north, font=\scriptsize] at (3.00, -0.48) {Abelian variety dimension $g$};
+
+  \foreach \sy/\slab in {0/$0$, 0.867/$\tfrac{1}{2}$, 1.733/$1$, 2.600/$\tfrac{3}{2}$, 3.467/$2$, 4.333/$\tfrac{5}{2}$, 5.200/$3$} {
+    \draw[line width=0.6pt] (0, \sy) -- (-0.10, \sy);
+    \node[anchor=east, font=\scriptsize] at (-0.12, \sy) {\slab};
+  }
+\end{scope}
+
+\begin{scope}[shift={(0.20, -0.05)}]
+  \draw[gray!45, rounded corners=2pt, fill=white, line width=0.45pt] (0, -0.25) rectangle (14.40, 0.25);
+
+  \fill[openfill] (0.24, -0.10) rectangle (0.68, 0.10);
+  \draw[gray!60, line width=0.5pt] (0.24, -0.10) rectangle (0.68, 0.10);
+  \node[anchor=west, font=\fontsize{6.6}{7.8}\selectfont] at (0.78, 0) {Open over number fields (\textbf{?})};
+
+  \fill[newfill]  (4.65, -0.10) rectangle (5.09, 0.10);
+  \fill[newhatch] (4.65, -0.10) rectangle (5.09, 0.10);
+  \draw[green!40!black, line width=0.6pt] (4.65, -0.10) rectangle (5.09, 0.10);
+  \node[anchor=west, font=\fontsize{6.6}{7.8}\selectfont] at (5.19, 0) {\textbf{Proved} ($\sigma > g/2$, all $g, d \ge 1$)};
+
+  \draw[black!85, dashed, line width=1.15pt] (10.12, 0) -- (10.62, 0);
+  \fill[white] (10.37, 0) circle (2.0pt);
+  \draw[black!85, line width=0.8pt] (10.37, 0) circle (2.0pt);
+  \node[anchor=west, font=\fontsize{6.6}{7.8}\selectfont] at (10.72, 0) {Hindry ray $\sigma = g/2$ (strict $>$)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Before and after this paper on the $(g, \sigma)$ asymptotic-slope plane for Hindry's generalized Szpiro conjecture \cite[Conjecture~3.4, eq.~(3.21)]{Hin07} in the uniform normalized form $\hFal(A) \le \hFalt(A/K) \le \sigma(d(K) + \calF_K(A)) + O_{g,d,\sigma}(1)$ (with stable height $\hFal$, unstable N\'eron height $\hFalt$, normalized field discriminant $d(K)$, and normalized log-conductor $\calF_K(A)$ defined in \S\ref{subsec:main-results}--\S\ref{subsec:heights}). Left: unconditionally, no consensus finite linear slope was known over number fields for any $g \ge 1$; given Vojta's inequality \cite{OAI26}, $g=1$ follows classically via \cite{Voj98,HS00}, while $g \ge 2$ remained open. Right: Theorem~\ref{thm:hindry-szpiro} (building on \cite{OAI26}) establishes every $\sigma = g/2 + \varepsilon$ across all $g, d \ge 1$ and arbitrary reduction; whether slopes below $g/2$ hold for $g \ge 2$ remains open (Open Question~6.2).}
+\label{fig:hindry-slope}
+\end{figure}
+
+\subsection{Upstream premise and main results}
+\label{subsec:main-results}
+
+Our global height bounds build on one external theorem from the December 11, 2026 preprint \cite{OAI26} (currently an unrefereed public manuscript; cf.\ \cite{Voj98}), separated explicitly from our own deductions:
+
+\begin{quote}
+\textbf{Premise~(V)} (\cite[Theorem~B, eq.~(1.3) and Theorem~14.1]{OAI26}). \emph{Let $(X, D)$ be a projective pair of log general type over a number field $K_0$, with $X$ geometrically integral of positive dimension, $D \subsetneq X$ a proper closed subset, and $H$ an ample line bundle on $X$. Define the geometric exceptional locus $E(X, D) \subset X$ as the union of $D$ and all positive-dimensional integral closed subvarieties $Y \subset X_{\overline{K_0}}$ not contained in $D$ that fail to be of log general type relative to $D$, and set $U := X \setminus E(X, D)$. Then $E(X, D)$ is proper and closed, its formation commutes with extension of algebraically closed fields, and the uniform log-canonical slope
+\[
+\tau \;:=\; \inf_{Y, f} \sup\bigl\{t \ge 0 : K_V + \Delta_V - t f^* H \text{ is pseudoeffective}\bigr\}
+\]
+(over all positive-dimensional integral $Y$ meeting $U$ and projective resolutions $f \colon V \to Y$ with $\Delta_V = (f^{-1} D)_{\mathrm{red}}$ simple normal crossings) satisfies $0 < \tau < \infty$. Moreover, for every finite set $S$ of places of $K_0$ containing the archimedean ones, every fixed proper model $(\calX, \calD)$ over $\calO_{K_0, S}$, every fixed absolute logarithmic Weil height representative $h_H$ for $H$, every integer $r \ge 1$, and every real $0 < c < \tau$, there exists a constant $C = C(X, D, H, h_H, \calX, \calD, S, r, c)$ such that every $x \in U(\overline{K_0})$ with $F = K_0(x)$ and $[F : K_0] \le r$ satisfies
+\[
+c\, h_H(x) \;\le\; d(F) + N_S^{(1)}(D, x) + C,
+\]
+where $d(F) := [F : \Q]^{-1}\log|\Disc(F/\Q)|$ and, for any finite extension $L \supseteq F$, $N_{S, L}^{(1)}(D, x) := [L : \Q]^{-1}\sum_{u} \log \#\kappa(u)$ summed over all finite places $u$ of $L$ not lying above $S$ with $x \bmod u \in \calD$ (writing $N_S^{(1)}(D, x) := N_{S, F}^{(1)}(D, x)$).}
+\end{quote}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior bounds and the results proved in this paper (building on the December 2026 preprint \cite{OAI26}).}
+\label{tab:before-after}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+Hindry's Generalized Szpiro Conjecture \cite[Conj.~3.4, (3.21)]{Hin07} has no consensus unconditional proof for any $g \ge 1$ (best unconditional $g=1$ height bound over $\Q$: $\hFalt(E/\Q) \ll N_E \log\log N_E$, and $\ll_S N_E$ semistable outside $S$; \cite[Cors.~1.2--1.3]{Pas26}, Sept.~2026 preprint); given Vojta's inequality, $g=1$ is classical \cite{Voj98,HS00}, while $g \ge 2$ remained open. &
+\textbf{Hindry's Generalized Szpiro Conjecture proved in all dimensions $g \ge 1$} and all $[K:\Q] \le d$ in terms of $d(K) + \calF_K(A)$ without semistability, achieving slope $g/2 + \varepsilon$ for both unstable $\hFalt(A/K)$ and stable $\hFal(A)$ (Theorem~\ref{thm:hindry-szpiro}; new for $g \ge 2$, effective uniform write-up for $g = 1$ via \cite[Cor.~1.1]{OAI26}). \\
+\addlinespace[4pt]
+Linear and weak semistable generalized Szpiro conjectures \cite[Conjs.~1.7 and~12.1]{GG26} (Aug.~2026 preprint; tame potentially good extension discussed in \cite[\S10, fn.~8]{GG26}) open over number fields; char.-$0$ function-field analogue known via Deligne's Arakelov inequality \cite{Del87}. &
+\textbf{Both Gao--Gu conjectures proved over every number field $K$} with sharp leading slope $(g/2+\varepsilon)/d_K$, together with the non-semistable master Szpiro--discriminant inequality over bounded-degree number fields and $\Q$ (Corollary~\ref{cor:master-gg}). \\
+\addlinespace[4pt]
+Chai's base change conductor $c_v$ bounded via Edixhoven's tame jumps \cite{Edi92,Cha00,HN11} (and a Weil-restriction $g\delta$ bound noted in \cite{Lu12}, withdrawn 2014); prior moduli results \cite{AVA17} (full level from Vojta) and \cite{AVA18} (prime-power level from Lang) did not give conductor bounds. &
+\textbf{Standalone elementary trace-dual proof} of $c_v \le g\delta/e_v$ and the tame refinement $c_v \le (1-1/e_v)a_v/2$ via $2q \le a_v$ (Proposition~\ref{prop:trace-dual}, independent of \cite{OAI26}), absorbing $c_v \le \frac{g}{2}(a_v-1)$ for $g \ge 2$, paired with tame cancellation $(1-1/e_v)+1/e_v=1$ (Lemma~\ref{lem:disc-boundary}) and minimal Weierstrass invariants on $\PP^1 \setminus \{0,1,\infty\}$ for $g = 1$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+For an abelian variety $A$ of dimension $g \ge 1$ over a number field $K$ of degree $d_K := [K:\Q]$, let $\hFalt(A/K)$ denote its unstable N\'eron Faltings height over $K$, let $\hFal(A)$ denote its stable Faltings height (both in the Deligne normalization of \S\ref{subsec:heights}), and define the normalized field discriminant and normalized log-conductor by
+\[
+d(K) \;:=\; \frac{1}{d_K}\log|\Disc(K/\Q)|,
+\qquad
+\calF_K(A) \;:=\; \frac{1}{d_K}\log\Norm_{K/\Q}\frakf_{A/K} \;=\; \frac{1}{d_K}\sum_{v \in M_K^0} a_v \log N_v,
+\]
+where $a_v := \ord_v \frakf_{A/K}$ is the local conductor exponent at $v$.
+
+\begin{theorem}[Hindry's Generalized Szpiro Conjecture in All Dimensions]
+\label{thm:hindry-szpiro}
+Building on Premise~\textup{(V)}, for every pair of integers $g, d \ge 1$ and every real $\varepsilon > 0$, there exists a constant $C_{\mathrm{HS}}(g, d, \varepsilon) > 0$ depending only on $g$, $d$, and $\varepsilon$ such that for every number field $K$ with $[K : \Q] \le d$ and every $g$-dimensional abelian variety $A/K$ (of arbitrary polarization and arbitrary reduction type),
+\begin{equation}
+\label{eq:hindry-main}
+\hFal(A) \;\le\; \hFalt(A/K) \;\le\; \left(\frac{g}{2} + \varepsilon\right)\!\bigl(d(K) + \calF_K(A)\bigr) + C_{\mathrm{HS}}(g, d, \varepsilon).
+\end{equation}
+\end{theorem}
+
+Fixing $K$ and observing that $\calF_K(A) \le \log\Norm_{K/\Q}\frakf_{A/K}$, Theorem~\ref{thm:hindry-szpiro} proves Hindry's Conjecture~3.4 \eqref{eq:hindry-orig} in every dimension $g \ge 1$ with its conjectured leading slope $g/2 + \varepsilon$ (and, over varying bounded-degree fields, sharpens the discriminant slope $g^2 + \varepsilon$ noted in Hindry's remark after \cite[(3.21)]{Hin07} to $g/2 + \varepsilon$) without semistability (Figure~\ref{fig:hindry-slope}). Throughout, we use ``sharp'' strictly in the sense of matching Hindry's conjectured leading coefficient $g/2$; we make no separate assertion regarding lower-bound optimality for $g \ge 2$ (Section~\ref{sec:discussion}).
+
+The moduli proof of Theorem~\ref{thm:hindry-szpiro} passes through a stable-height inequality (Theorem~\ref{thm:stable-szpiro}) summing only over bad places outside a fixed dimension-only finite set $S_G$ (\S\ref{subsec:moduli-setup}), where bad places partition into potentially multiplicative places $B_{\mathrm{mult}}(A/K)$ and potentially good places $B_{\mathrm{pg}}(A/K)$. This yields both a non-semistable master Szpiro--discriminant inequality over $\Q$ and bounded-degree fields (used in our companion preprint \cite{Goe26b}) and the semistable conjectures of Gao and Gu \cite{GG26}:
+
+\begin{corollary}[Non-Semistable Master Bound and Gao--Gu Conjectures]
+\label{cor:master-gg}
+Building on Premise~\textup{(V)}, for all integers $g, d \ge 1$ and every real $\varepsilon > 0$, the following hold:
+\begin{enumerate}
+\item \emph{(Non-semistable master Szpiro--discriminant inequality)} For every number field $K$ with $d_K = [K:\Q] \le d$ and every $g$-dimensional abelian variety $A/K$ of arbitrary reduction,
+\begin{equation}
+\label{eq:master-nonss}
+\begin{aligned}
+\hFal(A) \;\le\; \left(\frac{g}{2} + \varepsilon\right)\!\Biggl(d(K) &+ \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K)} \log N_v \\
+&+ \frac{1}{d_K}\sum_{v \in B_{\mathrm{pg}}(A/K)} \log N_v\Biggr) + C_{\mathrm{Szp}}(g, d, \varepsilon).
+\end{aligned}
+\end{equation}
+In particular, taking $K = \Q$ and $\varepsilon = 1/2$, there exists a constant $C_2(g) > 0$ depending only on $g$ such that every $g$-dimensional abelian variety $A/\Q$ satisfies
+\begin{equation}
+\label{eq:master-Q}
+\hFal(A) \;\le\; \frac{g+1}{2}\!\left(\sum_{p \in B_{\mathrm{mult}}(A/\Q)} \log p + \sum_{p \in B_{\mathrm{pg}}(A/\Q)} \log p\right) + C_2(g).
+\end{equation}
+\item \emph{(Linear generalized Szpiro for semistable varieties \cite[Conjecture~12.1]{GG26})} For every fixed number field $K$ and every semistable $g$-dimensional abelian variety $A/K$ with conductor norm $f_{A/K} = \prod_{v \in \Bad(A/K)} N_v^{r_v}$ (where $r_v \ge 1$ is the toric rank of the N\'eron special fiber at $v$),
+\begin{equation}
+\label{eq:gg-121}
+\hFal(A) \;\le\; \frac{g/2 + \varepsilon}{d_K}\,\log f_{A/K} + \kappa_3(g, K, \varepsilon),
+\end{equation}
+with $\kappa_3(g, K, \varepsilon) := (g/2 + \varepsilon)d(K) + C_{\mathrm{Szp}}(g, d_K, \varepsilon)$.
+\item \emph{(Weak generalized Szpiro \cite[Conjecture~1.7]{GG26})} For every fixed number field $K$, there exist constants $\kappa_1(g, K), \kappa_2(g, K) > 0$ such that every semistable $g$-dimensional abelian variety $A/K$ satisfies
+\begin{equation}
+\label{eq:gg-17}
+s_{A/K} \;\le\; \kappa_1(g, K)
+\qquad\text{and}\qquad
+\hFal(A) \;\le\; \kappa_2(g, K)\, h_\partial(A),
+\end{equation}
+where $s_{A/K} := d_K h_{\partial,\mathrm{fin}}(A) / \log f_{A/K}$ (when $\Bad(A/K) \neq \emptyset$, and $1/g$ otherwise) and $h_\partial(A) = h_{\partial,\mathrm{fin}}(A) + h_{\partial,\infty}(A)$ denote the generalized Szpiro ratio and boundary height of \cite[(1.6)--(1.9)]{GG26}.
+\end{enumerate}
+\end{corollary}
+
+
+\subsection{Prior work, method, and boundaries}
+\label{subsec:prior-work}
+
+In dimension $g = 1$, it is classical that the $abc$ conjecture or Vojta's truncated inequality for $(\PP^1, \{0, 1, \infty\})$ implies both Szpiro's discriminant conjecture and Frey's stronger height conjecture \cite{Voj98,HS00}, whereas unconditionally no consensus linear bound is known (Mochizuki's published IUT claim remaining disputed): the sharpest consensus unconditional bounds for elliptic curves over $\Q$ remain exponential in the log-conductor, namely $\hFalt(E/\Q) \ll N_E \log\log N_E$ in general and $\hFalt(E/\Q) \ll_S N_E$ for curves semistable outside a finite prime set $S$ (Pasten \cite[Corollaries~1.2 and~1.3]{Pas26}, September 2026 preprint, via Shimura curves; implying the corresponding bounds for $\log|\Delta_E|$). In higher dimension $g \ge 2$, Abramovich and V\'arilly-Alvarado deduced uniform bounds on full level-$m$ structures (new at prime levels) from Vojta's conjecture in \cite[Theorems~A and~B]{AVA17} and on prime-power level structures from Lang's conjecture in \cite[Theorem~1.1]{AVA18}, but neither Hindry's generalized Szpiro conjecture nor a non-semistable linear Faltings-height bound in terms of the conductor had been deduced from Vojta's conjecture (Table~\ref{tab:before-after}).
+
+Four ingredients drive our deduction of Theorem~\ref{thm:hindry-szpiro} from Premise~(V):
+\begin{enumerate}
+\item \emph{Zero interior exceptional locus with sharp Hodge slope.} Over a toroidal compactification $(X^\circ, \Delta)$ of a fine Siegel moduli component $\calA_G(n_G)^\circ$ ($G = 8g$ via Zarhin's trick) at level $n_G = 24(4G+1) > 12G$, Brunebarbe's strong hyperbolicity theorem \cite{Bru20a} forces $E(X^\circ, \Delta) = \Delta$ (Lemma~\ref{lem:empty-exc}), while Brunebarbe's higher-dimensional Arakelov inequality \cite[Example~1.8]{Bru20b} (2020 preprint) gives pseudoeffectivity of $K_V + D_V - \frac{2}{G} f^* \omega$ on every resolution of every subvariety meeting the interior. Taking an ample perturbation $H_a = a\omega + H_0$ pushes the uniform slope in Premise~(V) arbitrarily close to $2/(aG)$, and dividing by $8$ in Zarhin's identity $\hFal(Z(A)) = 8\hFal(A)$ recovers Hindry's exact slope $g/2 + \varepsilon$ (Theorem~\ref{thm:stable-szpiro}).
+\item \emph{Exact tame cancellation across arbitrary non-semistable reduction.} Passing to the everywhere semistable Galois level field $K' = K(Z(A)[n_G])$ introduces ramification at bad primes outside a fixed finite set $S_G$. Because $p_v > D_G \ge [K':K]$, every such prime is at most tamely ramified; its contribution to $d(K') - d(K)$ is $(1 - 1/e_v)\log N_v / d_K$, while its contribution to the truncated moduli boundary count $N^{(1)}$ is at most $(1/e_v)\log N_v / d_K$ (and vanishes altogether at potentially good primes). Adding the two gives exact cancellation $(1 - 1/e_v) + 1/e_v = 1$ at potentially multiplicative primes and strictly less than $1$ at potentially good primes, while wild primes above $S_G$ contribute $O_g(1)$ independently of $K$ and $A$ (Lemma~\ref{lem:disc-boundary}).
+\item \emph{From stable height to unstable N\'eron height for $g \ge 2$.} The difference $\hFalt(A/K) - \hFal(A) = d_K^{-1}\sum_v c_v \log N_v$ measures the base-change jump of N\'eron Lie lattices (Chai's base change conductor \cite{Cha00}). While the general Weil-restriction bound $c_v \le g\delta/e_v$ was noted earlier in Lu's preprint \cite[Proposition~3.1]{Lu12} (later withdrawn in 2014 due to an error in its main theorem), preserving Hindry's leading slope $g/2 + \varepsilon$ requires a sharp tame conductor estimate. In Section~\ref{sec:unstable-high}, we give a self-contained elementary proof (Proposition~\ref{prop:trace-dual}, independent of Premise~(V)) combining smooth affine Weil restriction, a trace-dual basis of the inverse different, and tame inertia averaging to establish both $c_v \le g\delta/e_v$ (giving an $O_g(1)$ wild-prime contribution above $S_G$) and the tame refinement $c_v \le (1 - 1/e_v) a_v / 2$ via $2q \le a_v$. For $g \ge 2$, this satisfies $c_v \le a_v/2 \le \frac{g}{2}(a_v - 1)$ whenever $a_v \ge 2$ (and $c_v = 0$ when $a_v \le 1$), fitting inside the conductor budget $(g/2+\varepsilon)a_v$.
+\item \emph{The $g = 1$ crossover on $\PP^1 \setminus \{0,1,\infty\}$.} At $g = 1$ and $a_v = 2$, the inequality $a_v/2 \le \frac{g}{2}(a_v - 1)$ fails ($1 > 1/2$). In Section~\ref{sec:elliptic}, we resolve $g = 1$ directly in a minimal Weierstrass frame $(C_4, C_6, \Delta_E)$, applying \cite[Corollary~1.1]{OAI26} to $[C_4^3 : C_6^2] \in (\PP^1 \setminus \{0,1,\infty\})(K)$ and retaining the local cancellation defect $m_v = \min(3u_v, 2b_v) < 12$ at $v \nmid 6$.
+\end{enumerate}
+
+Note that our core geometric and local ingredients---Lemmas~\ref{lem:empty-exc}--\ref{lem:hodge-height} and Proposition~\ref{prop:trace-dual}---are completely standalone and do not invoke Premise~(V). Regarding effectivity: for $g = 1$, \cite[Corollary~1.1, p.~3]{OAI26} supplies a computable constant on $(\PP^1, \{0,1,\infty\})$ over bounded-degree fields and all local/archimedean comparisons in Section~\ref{sec:elliptic} are explicitly boundable, yielding an effectively computable $C_{\mathrm{HS}}(1, d, \varepsilon)$; by contrast, for $g \ge 2$, because \cite[Theorem~B]{OAI26} is proved ineffectively (\cite[p.~4]{OAI26}), our proof does not yield an algorithm to compute $C_{\mathrm{HS}}(g, d, \varepsilon)$ or $C_{\mathrm{Szp}}(g, d, \varepsilon)$ (Open Question~6.1).
+
+In a companion preprint \cite{Goe26b}, we show unconditionally that any linear non-semistable Szpiro--discriminant inequality over $\Q$ of the shape \eqref{eq:master-Q} implies both higher-dimensional Merel uniform torsion boundedness and the uniform Lang--Silverman canonical height lower bound conjecture in all dimensions and degrees; combining \cite{Goe26b} with Corollary~\ref{cor:master-gg}(1) deduces both conjectures from Premise~(V).
+
+\subsection{Structure of the paper}
+\label{subsec:structure}
+
+Section~\ref{sec:prelim} records our Faltings height normalizations, conductor conventions, and the Siegel moduli and prime-partition setup. Section~\ref{sec:stable} proves the sharp stable generalized Szpiro inequality (Theorem~\ref{thm:stable-szpiro}) and deduces Corollary~\ref{cor:master-gg}. Section~\ref{sec:unstable-high} establishes the standalone trace-dual N\'eron Lie-lattice conductor bound (Proposition~\ref{prop:trace-dual}) and completes the proof of Theorem~\ref{thm:hindry-szpiro} for all $g \ge 2$. Section~\ref{sec:elliptic} treats elliptic curves ($g = 1$) via the three-marked line. Section~\ref{sec:discussion} discusses limitations and states two open questions.
+
+\section{Preliminaries, height normalizations, and Siegel moduli}
+\label{sec:prelim}
+
+\subsection{Unstable and stable Faltings heights}
+\label{subsec:heights}
+
+Let $K$ be a number field of degree $d_K := [K:\Q]$, with finite places $M_K^0$ and archimedean places $M_{K,\infty}$. Set $N_v := \#(\calO_K/\frakp_v)$ for $v \in M_K^0$. Throughout, $\log$ denotes the natural logarithm.
+
+For an abelian variety $A/K$ of dimension $g \ge 1$ with N\'eron model identity component $f \colon \calA \to \Spec \calO_K$, let $\omega_A := 0^*\Omega^g_{\calA/\calO_K} = f_*\Omega^g_{\calA/\calO_K}$. We adopt the Deligne--Bost--Hindry--Gao--Gu metric normalization \cite[(3.8)--(3.11)]{Hin07}, \cite[\S2.3.1, (2.2)]{GG26}: for each complex embedding $\sigma \colon K \hookrightarrow \C$, endow $\omega_A \otimes_\sigma \C$ with the Hermitian metric
+\[
+\|\alpha\|_\sigma^2 \;:=\; \frac{1}{(2\pi)^g} \int_{A_\sigma(\C)} |\alpha \wedge \bar{\alpha}|
+\qquad (\alpha \in \omega_A \otimes_\sigma \C),
+\]
+and define the \emph{(unstable) N\'eron Faltings height over $K$} by
+\[
+\hFalt(A/K) \;:=\; \frac{1}{d_K}\widehat{\deg}(\overline{\omega}_A)
+\;=\; \frac{1}{d_K}\!\left(\sum_{v \in M_K^0} \ord_v(s)\log N_v - \sum_{\sigma \colon K \hookrightarrow \C} \log \|s\|_\sigma\right)
+\]
+for any nonzero rational section $s \in \omega_A \otimes_{\calO_K} K$ (which reduces to $\log\#(\omega_A / s\calO_K)$ in the first term whenever $s \in \omega_A$). Choosing any finite extension $K'/K$ over which $A_{K'}$ has semistable reduction at all finite places, the \emph{stable Faltings height} is
+\[
+\hFal(A) \;:=\; \hFalt(A_{K'}/K'),
+\]
+which is independent of $K'$ and satisfies $\hFal(A) \le \hFalt(A/K)$ (proved explicitly in \eqref{eq:height-jump} below). Relative to Faltings's original normalization $h_F(A)$ \cite{Fal83b} (whose metric omits the $\pi^{-g}$ factor, so $\|\alpha\|_F^2 = \pi^g \|\alpha\|_\sigma^2$), one has $\hFal(A) = h_F(A) + \frac{g}{2}\log\pi$.
+
+Write $\frakf_{A/K}$ for the conductor ideal of $A/K$, with local conductor exponent $a_v := \ord_v \frakf_{A/K}$ at $v \in M_K^0$. For any prime $\ell$ distinct from the residue characteristic of $v$, $a_v$ equals the codimension of the inertia invariants in the $\ell$-adic Tate space $V_\ell A$ plus the nonnegative Swan conductor; in particular, $a_v = 0$ if and only if $A/K$ has good reduction at $v$, and $a_v \ge 1$ for every $v \in \Bad(A/K)$.
+
+We also record the boundary-height comparison of de Jong--Shokrieh \cite[Theorems~A and~B]{dJS22} in the form applied by Gao--Gu \cite[(8.2) and Lemma~8.2]{GG26} in our Deligne normalization: for any semistable $g$-dimensional abelian variety $A/K$ with non-archimedean boundary height $h_{\partial,\mathrm{fin}}(A) := d_K^{-1}\sum_{v \in \Bad(A/K)} (\#\Phi_v)^{1/r_v}\log N_v$ (where $\Phi_v$ is the geometric N\'eron component group and $r_v \ge 1$ is the toric rank at $v$), applying \cite[(8.2)]{GG26} to the principally polarized $8g$-dimensional Zarhin abelian variety $Z(A)$ (for which $\hFal(Z(A)) = 8\hFal(A)$ and $h_{\partial,\mathrm{fin}}(Z(A)) = h_{\partial,\mathrm{fin}}(A)$ by Grothendieck's monodromy pairing $\#\Phi_v(A^\vee) = \#\Phi_v(A)$ \cite[Expos\'e~IX, \S11.5]{SGA7}) gives $8\hFal(A) \ge \frac{1}{12} h_{\partial,\mathrm{fin}}(A) - 8g\log(\pi\sqrt{2})$, and multiplying by $12$ yields
+\begin{equation}
+\label{eq:djs-boundary}
+h_{\partial,\mathrm{fin}}(A) \;\le\; 96\,\hFal(A) + 96g\log(\pi\sqrt{2}).
+\end{equation}
+
+\subsection{Siegel moduli setup, Zarhin's trick, and prime partition}
+\label{subsec:moduli-setup}
+
+Fix an integer $g \ge 1$ and define the dimension-only parameters
+\begin{equation}
+\label{eq:dim-params}
+\begin{aligned}
+G &\;:=\; 8g, & n_G &\;:=\; 24(4G + 1) \;=\; 768g + 24 \;>\; 12G, \\
+D_G &\;:=\; \#\GSp_{2G}(\Z/n_G\Z), & K_0 &\;:=\; \Q(\zeta_{n_G}),
+\end{aligned}
+\end{equation}
+where $\zeta_{n_G} \in \overline{\Q}^\times$ is a fixed primitive $n_G$-th root of unity.
+
+Let $\calA_G(n_G)^\circ$ denote the connected component of the fine moduli scheme $\calA_G(n_G)_{K_0}$ over $K_0$ parametrizing principally polarized $G$-dimensional abelian varieties $(B, \lambda)$ equipped with a symplectic basis $(e_1, \dots, e_G, f_1, \dots, f_G)$ of $B[n_G]$ whose Weil pairing satisfies $e_{n_G}(e_i, f_j) = \zeta_{n_G}^{\delta_{ij}}$ and $e_{n_G}(e_i, e_j) = e_{n_G}(f_i, f_j) = 1$ (a $\zeta_{n_G}$-symplectic level-$n_G$ structure). Because $n_G \ge 3$, Serre's rigidity lemma ensures that polarized automorphisms act faithfully on $n_G$-torsion, so $\calA_G(n_G)^\circ$ is a smooth fine moduli scheme over $K_0$; fixing the primitive Weil pairing $\zeta_{n_G}$ isolates a single geometrically integral component.
+
+By Faltings--Chai \cite[Ch.~IV, Theorem~6.7 and Ch.~V, Theorems~2.3 and~5.8]{FC90}, choosing a smooth $\mathrm{GL}_G(\Z)$-admissible projective polyhedral cone decomposition (refined so that boundary components are smooth with simple normal crossings)---and noting that the principal congruence subgroup of level $n_G \ge 3$ is neat, which prevents self-intersections of boundary strata---there exist:
+\begin{enumerate}
+\item a smooth projective toroidal compactification $X^\circ = \overline{\calA_G(n_G)^\circ}$ over $K_0$ whose boundary $\Delta := X^\circ \setminus \calA_G(n_G)^\circ$ is a reduced simple normal crossings divisor over $K_0$;
+\item a finite set of rational primes $S_{\mathrm{mod}}(G)$ (containing all primes dividing $n_G$) and a smooth proper model $(\calX^\circ, \calD)$ of $(X^\circ, \Delta)$ over $\calO_{K_0, S_{\mathrm{mod}}(G)}$ such that $\calX^\circ \setminus \calD$ represents the fine moduli functor of principally polarized abelian schemes of relative dimension $G$ with $\zeta_{n_G}$-symplectic level-$n_G$ structure over $\calO_{K_0, S_{\mathrm{mod}}(G)}$-schemes; and
+\item a projective birational contraction $\pi_{\mathrm{BB}} \colon X^\circ \to X^{\circ,*} := \calA_G(n_G)^{\circ,*}$ onto the minimal Baily--Borel compactification over $K_0$ such that a positive tensor power $\omega^{\otimes k_0}$ ($k_0 \ge 1$) of the determinant Hodge bundle $\omega := \det(\mathbb{E})$ on $X^\circ$ descends to a very ample line bundle $\calO_{\mathrm{BB}}(1)$ on $X^{\circ,*}$.
+\end{enumerate}
+Define the fixed finite set of rational places depending solely on $g$ by
+\begin{equation}
+\label{eq:SG-def}
+S_G \;:=\; \{p \text{ prime} : p \le D_G\} \cup \{p \mid n_G\} \cup S_{\mathrm{mod}}(G) \cup \{\infty\}.
+\end{equation}
+
+Now let $A$ be an arbitrary $g$-dimensional abelian variety over a number field $K$, and fix an embedding $K \hookrightarrow \overline{\Q}$ so that $K$ and $K_0 = \Q(\zeta_{n_G})$ lie inside the same algebraic closure $\overline{\Q}$. By Zarhin's trick \cite{Zar74} (see also \cite[Lemma~B.1]{GG26}), the $G$-dimensional abelian variety
+\[
+Z(A) \;:=\; A^4 \times (A^\vee)^4
+\]
+defined over $K$ admits a $K$-rational principal polarization $\lambda$ and satisfies $\hFal(Z(A)) = 4\hFal(A) + 4\hFal(A^\vee) = 8\hFal(A)$ (using $\hFal(A^\vee) = \hFal(A)$ by \cite{Fal83b,Ray85}) as well as $\Bad(Z(A)/K) = \Bad(A/K)$; at every finite place $v$ of $K$, $Z(A)$ has good (respectively semistable, potentially good) reduction if and only if $A$ does, since $A$ and $A^\vee$ are $K$-isogenous.
+
+Set
+\[
+K' \;:=\; K\bigl(Z(A)[n_G]\bigr).
+\]
+By non-degeneracy and Galois equivariance of the Weil pairing on $Z(A)[n_G]$, the extension $K'/K$ is finite Galois, contains $K_0 = \Q(\zeta_{n_G})$, and satisfies $[K':K] \le D_G$ and $[K':K_0] \le [K':\Q] \le d_K D_G$. Moreover, because both $3 \mid n_G$ and $8 \mid n_G$, Raynaud's semistable reduction criterion \cite[Expos\'e~IX, Proposition~4.7]{SGA7} implies that $Z(A)_{K'}$---and hence its factor $A_{K'}$---has \emph{semistable reduction at every finite place of $K'$}: at every place of residue characteristic $p \neq 3$, full $3$-torsion is $K'$-rational, and at every place above $3$, full $8$-torsion is $K'$-rational, so every inertia eigenvalue on the prime-to-$p$ Tate module is a root of unity congruent to $1 \pmod{3}$ (respectively $\pmod{8}$), hence equal to $1$, forcing unipotent inertia action. Choosing any $\zeta_{n_G}$-symplectic basis of $Z(A)[n_G]$ over $K'$ yields a well-defined moduli point
+\[
+x_A \;\in\; \calA_G(n_G)^\circ(K') \;\subset\; X^\circ(K').
+\]
+
+Finally, partition the bad finite places of $A/K$ outside $S_G$ as
+\[
+\Bad(A/K) \setminus \{v \mid p \in S_G\} \;=\; B_{\mathrm{mult}}(A/K) \;\sqcup\; B_{\mathrm{pg}}(A/K),
+\]
+where $v \in B_{\mathrm{mult}}(A/K)$ if $A_{K'}$ has bad (strictly non-abelian semiabelian, toric rank $r_w \ge 1$) reduction at the places $w \mid v$ of $K'$, and $v \in B_{\mathrm{pg}}(A/K)$ if $A_{K'}$ has good reduction at every $w \mid v$ (potentially good bad reduction of $A/K$). For every finite place $v$ of $K$ not above $S_G$, its residue characteristic satisfies $p_v > D_G \ge [K':K]$, so $K'/K$ is \emph{at most tamely ramified} (allowing $e_v = 1$) at $v$.
+
+\section{Sharp stable-height bounds on Siegel moduli}
+\label{sec:stable}
+
+In this section we prove the sharp stable generalized Szpiro inequality (Theorem~\ref{thm:stable-szpiro}) and deduce Corollary~\ref{cor:master-gg}. We first establish three standalone lemmas---none of which depends on Premise~(V)---before invoking Premise~(V) once with Brunebarbe's higher-dimensional Arakelov inequality.
+
+\subsection{Three standalone moduli and arithmetic lemmas}
+\label{subsec:three-lemmas}
+
+\begin{lemma}[Empty interior exceptional locus via Brunebarbe]
+\label{lem:empty-exc}
+For the smooth projective pair $(X^\circ, \Delta) = (\overline{\calA_G(n_G)^\circ}, \Delta)$ over $K_0 = \Q(\zeta_{n_G})$, the pair $(X^\circ, \Delta)$ is of log general type and its geometric exceptional locus satisfies
+\[
+E(X^\circ, \Delta) \;=\; \Delta,
+\qquad\text{hence}\qquad
+U \;:=\; X^\circ \setminus E(X^\circ, \Delta) \;=\; \calA_G(n_G)^\circ.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Y \subset X^\circ_{\overline{K_0}}$ be any positive-dimensional integral closed subvariety not contained in $\Delta_{\overline{K_0}}$, and let $f \colon V \to Y \hookrightarrow X^\circ_{\overline{K_0}}$ be a projective resolution over $\overline{K_0}$ such that $\Delta_V := (f^{-1}\Delta_{\overline{K_0}})_{\mathrm{red}}$ is a simple normal crossings divisor. Fix an embedding $\overline{K_0} \hookrightarrow \C$, and base-change along it to obtain $f_\C \colon V_\C \to Y_\C \hookrightarrow X^\circ_\C$ with boundary $\Delta_{V_\C} = (f_\C^{-1}\Delta_\C)_{\mathrm{red}}$.
+
+Since $Y$ is integral over the algebraically closed field $\overline{K_0}$, it is geometrically integral, so $Y_\C$ is integral and reducedness is preserved in characteristic zero; thus its open locus $Y^\circ_\C := Y_\C \cap \calA_G(n_G)^\circ_\C$ is a non-empty irreducible positive-dimensional quasi-projective subvariety of $\calA_G(n_G)_\C$, and $V_\C$ is a smooth projective complex variety birational to $Y^\circ_\C$. Because $n_G = 24(4G+1) > 12G$, Brunebarbe's strong hyperbolicity theorem \cite[Theorem~1.1]{Bru20a} (with the explicit level threshold $n > 12G$ for $\calA_G(n)$ recorded in the preprint version \texttt{arXiv:1606.03972v1}, Theorems~1.6, 2.9, and~8.3) implies that every subvariety of $\calA_G(n_G)_\C$ has maximal cotangent dimension and is of general type, meaning precisely that $K_{V_\C}$ is big on $V_\C$. Since $\Delta_{V_\C}$ is effective, $H^0(V_\C, m(K_{V_\C} + \Delta_{V_\C})) \supseteq H^0(V_\C, mK_{V_\C})$ for every $m \ge 1$, so $K_{V_\C} + \Delta_{V_\C}$ is big. By flat base change of cohomology, $\dim_{\overline{K_0}} H^0(V, m(K_V + \Delta_V)) = \dim_\C H^0(V_\C, m(K_{V_\C} + \Delta_{V_\C}))$ for all $m \ge 1$, hence $K_V + \Delta_V$ is big over $\overline{K_0}$. Taking $Y = X^\circ_{\overline{K_0}}$ shows that $(X^\circ, \Delta)$ is of log general type; taking arbitrary $Y \not\subset \Delta_{\overline{K_0}}$ shows directly from the definition that no such $Y$ lies in $E(X^\circ, \Delta)$. Thus $E(X^\circ, \Delta) = \Delta$ and $U = \calA_G(n_G)^\circ$.
+\end{proof}
+
+\begin{lemma}[Discriminant and truncated boundary bounds on $K'$]
+\label{lem:disc-boundary}
+Let $K$ be a number field of degree $d_K = [K:\Q]$, let $A/K$ be an arbitrary $g$-dimensional abelian variety, and let $K' = K(Z(A)[n_G])$ and $x_A \in \calA_G(n_G)^\circ(K')$ be as in \S\ref{subsec:moduli-setup}. Put $F := K_0(x_A) \subseteq K'$ and let $S_{K_0}$ denote the set of places of $K_0$ above $S_G$. Then:
+\begin{enumerate}
+\item \emph{(Field-enlargement monotonicity)}
+\[
+d(F) + N_{S_{K_0}}^{(1)}(\Delta, x_A) \;\le\; d(K') + N_{S_{K_0}, K'}^{(1)}(\Delta, x_A).
+\]
+\item \emph{(Tame and wild discriminant bound)} There exists a constant $C_{\mathrm{disc}}(g) > 0$ depending solely on $g$ (independent of $A$ and $K$) such that, writing $e_v := e(w|v) \ge 1$ for the common ramification index of places $w \mid v$ in the Galois extension $K'/K$,
+\begin{equation}
+\label{eq:disc-bound}
+d(K') \;\le\; d(K) + \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K)} \left(1 - \frac{1}{e_v}\right)\log N_v + \frac{1}{d_K}\sum_{v \in B_{\mathrm{pg}}(A/K)} \left(1 - \frac{1}{e_v}\right)\log N_v + C_{\mathrm{disc}}(g).
+\end{equation}
+\item \emph{(Truncated boundary count and exact tame cancellation)}
+\begin{equation}
+\label{eq:boundary-count}
+N_{S_{K_0}, K'}^{(1)}(\Delta, x_A) \;\le\; \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K)} \frac{1}{e_v}\log N_v.
+\end{equation}
+Adding \eqref{eq:disc-bound} and \eqref{eq:boundary-count} cancels $(1 - 1/e_v) + 1/e_v = 1$ at every $v \in B_{\mathrm{mult}}(A/K)$ and gives
+\begin{equation}
+\label{eq:tame-cancel}
+d(K') + N_{S_{K_0}, K'}^{(1)}(\Delta, x_A) \;\le\; d(K) + \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K)} \log N_v + \frac{1}{d_K}\sum_{v \in B_{\mathrm{pg}}(A/K)} \log N_v + C_{\mathrm{disc}}(g).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Following \cite[\S1.2, proof of Corollary~1.1]{OAI26} (self-contained from \cite[Ch.~III, Proposition~13]{Ser79}): for any finite extension $K' \supseteq F$ and any place $w$ of $F$ not above $S_G$ with $x_A \bmod w \in \calD$, writing
+\[
+\frac{1}{[F:\Q]}\log N_w \;=\; \frac{1}{[K':\Q]}\sum_{u \mid w} e(u|w)\log N_u
+\]
+shows that replacing this term by $[K':\Q]^{-1}\sum_{u \mid w} \log N_u$ decreases the boundary count by $[K':\Q]^{-1}\sum_{u \mid w} (e(u|w) - 1)\log N_u$, which is bounded above by the corresponding local contribution of the relative different $\frakD_{K'/F}$ to $d(K') - d(F)$ since $v_u(\frakD_{K'/F}) \ge e(u|w) - 1$ \cite[Ch.~III, Proposition~13]{Ser79}.
+
+(2) By transitivity of discriminants for $K'/K$,
+\[
+d(K') \;=\; d(K) + \frac{1}{d_K}\sum_{v \in M_K^0} \frac{1}{[K':K]}\sum_{w \mid v} v_w(\frakD_{K'/K})\, f(w|v)\log N_v.
+\]
+By the N\'eron--Ogg--Shafarevich criterion \cite[Theorem~1]{ST68}, a finite place $v$ of $K$ can ramify in $K' = K(Z(A)[n_G])$ only if $v \mid n_G$ or $v \in \Bad(Z(A)/K) = \Bad(A/K)$. We split the contributing places into two sets:
+\begin{itemize}
+\item \emph{Places $v \nmid S_G$ (at most tamely ramified, allowing $e_v = 1$).} Any ramified such place lies in $B_{\mathrm{mult}}(A/K) \sqcup B_{\mathrm{pg}}(A/K)$, and its residue characteristic satisfies $p_v > D_G \ge [K':K] \ge e_v$. Thus $K'/K$ is at most tamely ramified at every $w \mid v$, so $v_w(\frakD_{K'/K}) = e_v - 1$ \cite[Ch.~III, Proposition~13]{Ser79} (vanishing when $e_v = 1$). Using $\sum_{w \mid v} e_v f(w|v) = [K':K]$,
+\[
+\frac{1}{[K':K]}\sum_{w \mid v} v_w(\frakD_{K'/K})\, f(w|v)\log N_v
+\;=\; \frac{e_v - 1}{e_v}\cdot \frac{1}{[K':K]}\sum_{w \mid v} e_v f(w|v)\log N_v
+\;=\; \left(1 - \frac{1}{e_v}\right)\log N_v.
+\]
+\item \emph{Places $v \mid p$ with $p \in S_G$ (possibly wildly ramified).} For each $w \mid v$ with ramification index $e_w = e(w|v) \le D_G$, passing to the maximal unramified subextension $T \subset K'_w$ over $K_v$, the Eisenstein minimal polynomial $f(X) = \sum_{i=0}^{e_w} a_i X^i$ ($a_{e_w} = 1$) of a uniformizer $\pi_w$ satisfies $\frakD_{K'_w/K_v} = (f'(\pi_w))$. The nonzero monomials $i a_i \pi_w^{i-1}$ ($1 \le i \le e_w$) have pairwise distinct $v_w$-valuations modulo $e_w$, so \cite[Ch.~III, \S6, Proposition~13 and Remark~1]{Ser79} gives
+\begin{equation}
+\label{eq:wild-diff}
+\begin{aligned}
+v_w(\frakD_{K'/K}) &\;=\; \min_{\substack{1 \le i \le e_w \\ a_i \neq 0}} v_w(i a_i \pi_w^{i-1}) \;\le\; v_w(e_w \pi_w^{e_w-1}) \\
+&\;=\; e_w - 1 + e_w e(v|p) v_p(e_w) \;\le\; e_w e(v|p)\bigl(1 + \log_p D_G\bigr).
+\end{aligned}
+\end{equation}
+Summing over $w \mid v$ via $\sum_{w \mid v} e_w f(w|v) = [K':K]$ and $\log N_v = f(v|p)\log p$, and then summing over all $v \mid p$ using $\sum_{v \mid p} e(v|p) f(v|p) = d_K$, yields
+\[
+\frac{1}{d_K}\sum_{\substack{p \in S_G \cap M_\Q^0 \\ v \mid p}} \frac{1}{[K':K]}\sum_{w \mid v} v_w(\frakD_{K'/K})\, f(w|v)\log N_v
+\;\le\; \sum_{p \in S_G \cap M_\Q^0} \bigl(1 + \log_p D_G\bigr)\log p \;=:\; C_{\mathrm{disc}}(g),
+\]
+depending solely on $g$. Summing both regimes proves \eqref{eq:disc-bound}.
+\end{itemize}
+
+(3) Let $w$ be a finite place of $K'$ not lying above $S_G$ (so $w \nmid S_{\mathrm{mod}}(G)$ and $w \nmid n_G$). If $A_{K'}$---equivalently $Z(A)_{K'}$---has good reduction at $w$, then its N\'eron model $\calZ_w$ over $\calO_{K',w}$ is an abelian scheme of relative dimension $G$, and the N\'eron mapping property extends both $\lambda \colon Z(A)_{K'} \xrightarrow{\sim} Z(A)_{K'}^\vee$ and $\lambda^{-1}$ to mutually inverse isomorphisms $\calZ_w \xrightarrow{\sim} \calZ_w^\vee$, giving a principal polarization of $\calZ_w$ \cite[Ch.~I, Proposition~1.7]{FC90}. Since $w \nmid n_G$, the group scheme $\calZ_w[n_G]$ is finite \'etale over $\calO_{K',w}$, so the $\zeta_{n_G}$-symplectic level-$n_G$ basis extends uniquely to $\calZ_w[n_G]$. By the moduli property of $(\calX^\circ, \calD)$ over $\calO_{K_0, S_{\mathrm{mod}}(G)}$, $x_A$ extends to $(\calX^\circ \setminus \calD)(\calO_{K',w})$, so $x_A \bmod w \notin \calD$.
+
+Therefore every place $w \nmid S_G$ contributing to $N_{S_{K_0}, K'}^{(1)}(\Delta, x_A)$ lies above some $v \in B_{\mathrm{mult}}(A/K)$. Using $\sum_{w \mid v} f(w|v) = [K':K]/e_v$,
+\begin{align*}
+N_{S_{K_0}, K'}^{(1)}(\Delta, x_A)
+&\;=\; \frac{1}{[K':\Q]}\sum_{\substack{w \nmid S_G \\ x_A \bmod w \in \calD}} \log N_w \\
+&\;\le\; \frac{1}{[K':\Q]}\sum_{v \in B_{\mathrm{mult}}(A/K)} \sum_{w \mid v} f(w|v)\log N_v
+\;=\; \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K)} \frac{1}{e_v}\log N_v,
+\end{align*}
+proving \eqref{eq:boundary-count}. Adding \eqref{eq:disc-bound} and \eqref{eq:boundary-count} with $1 - 1/e_v < 1$ on $B_{\mathrm{pg}}(A/K)$ yields \eqref{eq:tame-cancel}.
+\end{proof}
+
+\begin{lemma}[One-sided Hodge height comparison]
+\label{lem:hodge-height}
+Let $\omega = \det(\mathbb{E})$ be the determinant Hodge line bundle on $X^\circ = \overline{\calA_G(n_G)^\circ}$, fix a projective embedding $\iota \colon X^{\circ,*} \hookrightarrow \PP^N$ via the very ample bundle $\calO_{\mathrm{BB}}(1)$ satisfying $\omega^{\otimes k_0} \cong \pi_{\mathrm{BB}}^*\calO_{\mathrm{BB}}(1)$, and define the normalized Hodge Weil height $h_\omega(x) := k_0^{-1} h_{\PP^N}(\iota(\pi_{\mathrm{BB}}(x)))$ on $X^\circ(\overline{\Q})$. Then there exists a constant $c_3(G) > 0$ depending only on $(G, X^\circ, \iota)$ such that for every principally polarized $G$-dimensional abelian variety $(B, \lambda)$ over $\overline{\Q}$ with moduli point $x \in \calA_G(n_G)^\circ(\overline{\Q})$,
+\begin{equation}
+\label{eq:hodge-comparison}
+\hFal(B) \;\le\; h_\omega(x) + c_3(G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix theta level $r = 2$ as in Pazuki \cite[\S2.3.4]{Paz12}. Since $8 \mid n_G$ (in particular $2 \mid n_G$), the eighth powers $\vartheta_m^8$ of the $N_\Theta := 2^{G-1}(2^G + 1)$ even half-characteristic theta constants are holomorphic Siegel modular forms of weight $4$ on $\Gamma_G(2)$ by the theta transformation formula \cite[Ch.~V]{Igu72}, and by holomorphy at the cusps they extend as global sections of $\omega^{\otimes 4}$ on $X^\circ_\C$ with no common zero on the interior $\calA_G(n_G)^\circ_\C$ \cite[\S2.3.4]{Paz12}.
+
+Because $(X^\circ, \omega^{\otimes 4})$ is defined over $K_0 \subset \overline{\Q}$, by GAGA and flat base change the complex tuple $(\vartheta_m^8)_m \in H^0(X^\circ_\C, \omega^{\otimes 4})^{\oplus N_\Theta}$ expands as $\sum_i z_i s_i$, for finitely many $\overline{\Q}$-rational tuples $s_i \in H^0(X^\circ_{\overline{\Q}}, \omega^{\otimes 4})^{\oplus N_\Theta}$ and scalars $z_i \in \C$ linearly independent over $\overline{\Q}$. At any algebraic interior point $x \in \calA_G(n_G)^\circ(\overline{\Q})$, the even half-characteristic projective point $P_{\mathrm{even}}(x) := [\vartheta_m(x)]_m$ lies in $\PP^{N_\Theta - 1}(\overline{\Q})$ \cite[\S2.3.4]{Paz12}; let $h_{\ell_\infty}$ denote the standard $\ell_\infty$ absolute logarithmic Weil height on projective space. Then its coordinatewise eighth power $P_{\mathrm{even}}^{(8)}(x) := [\vartheta_m(x)^8]_m \in \PP^{N_\Theta - 1}(\overline{\Q})$ satisfies $h_{\ell_\infty}(P_{\mathrm{even}}^{(8)}(x)) = 8\, h_{\ell_\infty}(P_{\mathrm{even}}(x))$ identically, and proportionality of $(\vartheta_m^8(x))_m$ to $P_{\mathrm{even}}^{(8)}(x)$ imposes a homogeneous linear system over $\overline{\Q}$. Linear independence of the $z_i$ over $\overline{\Q}$ forces every tuple $s_i(x)$ to satisfy the same proportionality equations, and at least one $s_i(x)$ is nonzero because the $\vartheta_m^8$ have no common zero on $\calA_G(n_G)^\circ_\C$. Because global sections of $\omega^{\otimes 4}$ yield upper Weil-height bounds away from their base locus, bounding each of the finitely many fixed algebraic tuples $s_i$ in fixed adelic metrics on $\omega^{\otimes 4}$ and taking the maximum yields
+\[
+8\, h_{\ell_\infty}\bigl(P_{\mathrm{even}}(x)\bigr) \;=\; h_{\ell_\infty}\bigl(P_{\mathrm{even}}^{(8)}(x)\bigr) \;\le\; 4\, h_\omega(x) + c_1(G),
+\]
+whence $2\, h_{\ell_\infty}(P_{\mathrm{even}}(x)) \le h_\omega(x) + c_1(G)/4$.
+
+To bridge to Pazuki's theta height \cite[\S2.3.4, Definition~2.6]{Paz12} at level $r = 2$: Pazuki defines $h_\Theta(B) := h_{\ell_2}(\Theta(0))$ via the $\ell_2$ Fubini--Study height of the level-$2$ theta-null point $\Theta(0) = [\theta_{(m_1, m_2)}(\tau, 0)]_{m_1, m_2 \in \{0, 1/2\}^G} \in \PP^{4^G - 1}(\overline{\Q})$. Because the odd half-characteristic theta constants vanish identically, the nonzero coordinates of $\Theta(0)$ are precisely the $N_\Theta$ coordinates of $P_{\mathrm{even}}(x)$. Comparing the $\ell_2$ and $\ell_\infty$ norms on $\C^{N_\Theta}$ at every archimedean place ($\|v\|_2 \le \sqrt{N_\Theta}\,\|v\|_\infty$) gives
+\[
+h_\Theta(B) \;=\; h_{\ell_2}\bigl(\Theta(0)\bigr) \;\le\; h_{\ell_\infty}\bigl(P_{\mathrm{even}}(x)\bigr) + \frac{1}{2}\log N_\Theta.
+\]
+Finally, Pazuki's stable Faltings height \cite[\S2.2]{Paz12} already uses Deligne's metric normalization (so Pazuki's $h_F(B)$ coincides verbatim with our $\hFal(B)$, with no $\frac{G}{2}\log\pi$ shift). Applying \cite[Theorem~1.1]{Paz12} at even level $r = 2$ gives
+\[
+\frac{1}{2}\,\hFal(B) \;\le\; h_\Theta(B) - \frac{1}{4[K:\Q]}\sum_{\sigma \colon K \hookrightarrow \C} \log\det(\operatorname{Im}\tau_\sigma) - m(2, G),
+\]
+where any Siegel-reduced period matrix $\tau_\sigma = X_\sigma + i Y_\sigma \in \calF_G$ satisfies $\det Y_\sigma \gg_G 1$ by Minkowski reduction (since $(Y_\sigma)_{11} \ge \sqrt{3}/2$ and $\prod_{j=1}^G (Y_\sigma)_{jj} \ll_G \det Y_\sigma$). Thus $\hFal(B) \le 2\, h_\Theta(B) + c_2(G)$ (even an $O_G(\log\max\{h_\omega, 1\})$ error term would already suffice for the slope $g/2 + \varepsilon$ in Theorem~\ref{thm:stable-szpiro}), and chaining the three bounds yields
+\[
+\hFal(B) \;\le\; 2\, h_\Theta(B) + c_2(G) \;\le\; 2\, h_{\ell_\infty}\bigl(P_{\mathrm{even}}(x)\bigr) + \log N_\Theta + c_2(G) \;\le\; h_\omega(x) + c_3(G)
+\]
+with $c_3(G) := c_2(G) + \log N_\Theta + c_1(G)/4$.
+\end{proof}
+
+\subsection{The sharp stable generalized Szpiro inequality and Corollary~\ref{cor:master-gg}}
+\label{subsec:stable-proof}
+
+\begin{theorem}[Sharp Stable Generalized Szpiro Inequality]
+\label{thm:stable-szpiro}
+Building on Premise~\textup{(V)}, for every pair of integers $g, d \ge 1$ and every real $\varepsilon > 0$, there exists a constant $C_{\mathrm{Szp}}(g, d, \varepsilon) > 0$ depending only on $g$, $d$, and $\varepsilon$ such that for every number field $K$ with $d_K = [K:\Q] \le d$ and every $g$-dimensional abelian variety $A/K$ (of arbitrary polarization and arbitrary reduction type),
+\begin{equation}
+\label{eq:stable-szpiro}
+\hFal(A) \;\le\; \left(\frac{g}{2} + \varepsilon\right)\!\left(d(K) + \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K) \sqcup B_{\mathrm{pg}}(A/K)} \log N_v\right) + C_{\mathrm{Szp}}(g, d, \varepsilon).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $g, d \ge 1$ and $\varepsilon > 0$, and let $(X^\circ, \Delta)$ be the smooth projective toroidal compactification of $\calA_G(n_G)^\circ$ ($G = 8g$) over $K_0 = \Q(\zeta_{n_G})$ from \S\ref{subsec:moduli-setup}, with nef determinant Hodge bundle $\omega$ ($\omega^{\otimes k_0} = \pi_{\mathrm{BB}}^*\calO_{\mathrm{BB}}(1)$). Fix an ample line bundle $H_0$ on $X^\circ$ and a height representative $h_{H_0}$ (bounded below on $X^\circ(\overline{\Q})$).
+
+By Lemma~\ref{lem:empty-exc}, $(X^\circ, \Delta)$ is of log general type with $E(X^\circ, \Delta) = \Delta$ and geometric open $U = \calA_G(n_G)^\circ$. Let $\tau_0 = \tau(X^\circ, \Delta, H_0) > 0$ be the uniform log-canonical slope for $H_0$ provided by Premise~(V) (\cite[Theorem~14.1 and eq.~(1.2)]{OAI26}).
+
+We next establish the uniform Hodge slope bound on every subvariety meeting the interior. Let $Y \subset X^\circ_{\overline{K_0}}$ be any positive-dimensional integral closed subvariety not contained in $\Delta$, and let $f \colon V \to Y \hookrightarrow X^\circ_{\overline{K_0}}$ be a projective resolution with $D_V := (f^{-1}\Delta)_{\mathrm{red}}$ simple normal crossings. Put $P_V := K_V + D_V$. We claim that in additive divisor notation,
+\begin{equation}
+\label{eq:bru20-slope}
+P_V - \frac{2}{G}\, f^*\omega \qquad\text{is pseudoeffective.}
+\end{equation}
+Indeed, extending scalars to $\C$, pull back the universal semiabelian extension along $f$ to $V$. Over $V \setminus D_V$ this is an abelian scheme of relative dimension $G$ with generically immersive period map (since at a general point $f$ maps immersively into the smooth fine moduli space $\calA_G(n_G)^\circ_\C$, whose period coordinates are local coordinates), with unipotent local monodromy around $D_V$ (inherited from neatness of level $n_G \ge 3$), extending semiabelianly across the normal crossings boundary $D_V$ with zero-section determinant $f^*\omega$ by base change. By the weight-one case of Brunebarbe's higher-dimensional Arakelov inequality \cite[Theorem~1.6, Remark~1.7, and Example~1.8]{Bru20b}, the class $\frac{G}{2}(K_V + D_V) - f^*\omega$ is pseudoeffective over $\C$, giving \eqref{eq:bru20-slope} over $\C$. Since bigness of rational ample perturbations is invariant under base change between algebraically closed fields, \eqref{eq:bru20-slope} holds over $\overline{K_0}$.
+
+For every integer $a \ge 1$, the bundle $H_a := a\omega + H_0$ is ample on $X^\circ$ (as $\omega$ is nef and $H_0$ is ample). Set
+\[
+b_a \;:=\; \left(\frac{aG}{2} + \frac{1}{\tau_0}\right)^{-1} \;>\; 0.
+\]
+For every resolution $f \colon V \to Y$ as above, $P_V - \tau_0 f^* H_0$ is pseudoeffective by definition of $\tau_0$ and closedness of the pseudoeffective cone. Taking the convex combination of \eqref{eq:bru20-slope} and $P_V - \tau_0 f^* H_0$ with positive weights $b_a \cdot \frac{aG}{2}$ and $b_a / \tau_0$ (which sum to $1$) yields
+\[
+P_V - b_a f^*(a\omega + H_0) \;=\; b_a\frac{aG}{2}\!\left(P_V - \frac{2}{G} f^*\omega\right) + \frac{b_a}{\tau_0}\bigl(P_V - \tau_0 f^* H_0\bigr),
+\]
+which is pseudoeffective for every $V$. Hence the uniform log-canonical slope for $H_a$ satisfies $\tau(X^\circ, \Delta, H_a) \ge b_a$.
+
+Now fix an integer $a \ge 1$ sufficiently large and a real number $0 < \eta < 1$ sufficiently small, depending only on $(g, \varepsilon)$ (via $G = 8g$ and $\tau_0$), such that
+\begin{equation}
+\label{eq:a-eta-choice}
+\frac{1}{8a(1-\eta)b_a} \;=\; \frac{G/2 + 1/(a\tau_0)}{8(1-\eta)} \;=\; \frac{g/2 + 1/(8a\tau_0)}{1-\eta} \;\le\; \frac{g}{2} + \varepsilon.
+\end{equation}
+Fix the height representative $h_{H_a} := a h_\omega + h_{H_0}$ for $H_a$, the degree bound $r := d D_G$, the place set $S_{K_0} := \{u \in M_{K_0} : u \mid p \in S_G\}$ (which contains all archimedean places and all places above $S_{\mathrm{mod}}(G)$), and the integral toroidal model $(\calX^\circ, \calD)$ over $\calO_{K_0, S_{K_0}}$. Apply Premise~(V) (\cite[Theorem~B, eq.~(1.3)]{OAI26}) to $(X^\circ, \Delta, H_a)$ with $c := (1-\eta)b_a < \tau(X^\circ, \Delta, H_a)$: there exists a constant $C_{\mathrm{Voj}}(g, d, \varepsilon) > 0$ (with $a$ and $\eta$ fixed as above) such that for every $x \in \calA_G(n_G)^\circ(\overline{K_0})$ with $F = K_0(x)$ and $[F:K_0] \le d D_G$,
+\[
+(1-\eta)b_a\bigl(a h_\omega(x) + h_{H_0}(x)\bigr) \;\le\; d(F) + N_{S_{K_0}}^{(1)}(\Delta, x) + C_{\mathrm{Voj}}(g, d, \varepsilon).
+\]
+
+Let $K$ be any number field with $d_K \le d$, let $A/K$ be any $g$-dimensional abelian variety, and let $K' = K(Z(A)[n_G])$ and $x_A \in \calA_G(n_G)^\circ(K')$ be as in \S\ref{subsec:moduli-setup}. Since $F = K_0(x_A) \subseteq K'$ and $[F:K_0] \le [K':K_0] \le [K':\Q] \le d_K D_G \le d D_G$, the preceding inequality applies to $x = x_A$. Since $h_{H_0}$ is bounded below on $X^\circ(\overline{\Q})$ by a constant depending only on $(g, H_0, h_{H_0})$, chaining Lemma~\ref{lem:disc-boundary}(1) and \eqref{eq:tame-cancel} yields
+\[
+a(1-\eta)b_a\, h_\omega(x_A) \;\le\; d(K) + \frac{1}{d_K}\sum_{v \in B_{\mathrm{mult}}(A/K) \sqcup B_{\mathrm{pg}}(A/K)} \log N_v + O_{g, d, \varepsilon}(1).
+\]
+Dividing by $8a(1-\eta)b_a$, applying Lemma~\ref{lem:hodge-height} together with $8\hFal(A) = \hFal(Z(A)) \le h_\omega(x_A) + c_3(G)$, and using \eqref{eq:a-eta-choice} proves \eqref{eq:stable-szpiro}.
+\end{proof}
+
+\begin{remark}[Role of \cite{Bru20b} versus \cite{Bru20a}]
+\label{rem:modularity}
+If one seeks only an unsharp linear constant $C_1(g)$ in \eqref{eq:master-nonss}--\eqref{eq:gg-17} (which already suffices for both conjectures of Gao--Gu \cite{GG26} and for the torsion and height lower bounds of our companion paper \cite{Goe26b}), then \cite{Bru20b} is not needed at all: applying Premise~\textup{(V)} directly to $(X^\circ, \Delta, H_0)$ (taking $c = \tau_0/2$) using only Lemma~\ref{lem:empty-exc} (\cite{Bru20a}) and an integer $m_G \ge 1$ with $m_G H_0 - \omega$ very ample already yields \eqref{eq:master-nonss} with slope $m_G/(4\tau_0)$. Brunebarbe's higher-dimensional Arakelov inequality \cite{Bru20b} enters solely to sharpen this linear slope down to Hindry's exact conjectured value $g/2 + \varepsilon$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:master-gg}]
+Part~(1) is Theorem~\ref{thm:stable-szpiro} directly, with \eqref{eq:master-Q} obtained by setting $K = \Q$ ($d(\Q) = 0$) and $\varepsilon = 1/2$, taking $C_2(g) := C_{\mathrm{Szp}}(g, 1, 1/2)$.
+
+For Part~(2), if $A/K$ is semistable at every finite place of $K$, then $B_{\mathrm{pg}}(A/K) = \emptyset$ and every $v \in B_{\mathrm{mult}}(A/K) \subseteq \Bad(A/K)$ has toric rank $r_v \ge 1$, so $\sum_{v \in B_{\mathrm{mult}}(A/K)} \log N_v \le \sum_{v \in \Bad(A/K)} r_v \log N_v = \log f_{A/K}$. Substituting this into \eqref{eq:stable-szpiro} yields \eqref{eq:gg-121}.
+
+For Part~(3), we follow \cite[Lemma~12.2]{GG26} explicitly for completeness. Fix $\varepsilon = 1/2$ in \eqref{eq:gg-121} and put $\kappa'_2 := (g + 1)/(2 d_K)$ and $\kappa_3 := \kappa_3(g, K, 1/2)$. By \cite[(1.6)--(1.9)]{GG26}, any semistable $g$-dimensional abelian variety $A/K$ satisfies $s_{A/K} \ge 1/g$,
+\begin{align*}
+h_{\partial,\mathrm{fin}}(A) &\;=\; \frac{s_{A/K}}{d_K}\log f_{A/K} \;\ge\; \frac{1}{g d_K}\log f_{A/K}, \\
+h_\partial(A) &\;=\; h_{\partial,\mathrm{fin}}(A) + h_{\partial,\infty}(A) \;\ge\; \max\!\left\{h_{\partial,\mathrm{fin}}(A),\; \frac{\sqrt{3}}{2}\, g\right\}.
+\end{align*}
+Hence \eqref{eq:gg-121} gives
+\[
+\hFal(A) \;\le\; \kappa'_2 g d_K\, h_{\partial,\mathrm{fin}}(A) + \kappa_3 \;\le\; \left(\kappa'_2 g d_K + \frac{2\kappa_3}{\sqrt{3}\,g}\right) h_\partial(A) \;=:\; \kappa_2(g, K)\, h_\partial(A).
+\]
+Next, if $\Bad(A/K) = \emptyset$, then $s_{A/K} = 1/g$ by definition. If $\Bad(A/K) \neq \emptyset$, then $\log f_{A/K} \ge \log 2$, and combining \eqref{eq:djs-boundary} with \eqref{eq:gg-121} gives
+\[
+s_{A/K}\log f_{A/K} \;=\; d_K\, h_{\partial,\mathrm{fin}}(A) \;\le\; 96 d_K\bigl(\kappa'_2 \log f_{A/K} + \kappa_3\bigr) + 96g d_K\log(\pi\sqrt{2}).
+\]
+Dividing by $\log f_{A/K} \ge \log 2$ yields
+\[
+s_{A/K} \;\le\; 96 d_K\!\left(\kappa'_2 + \frac{\kappa_3 + g\log(\pi\sqrt{2})}{\log 2}\right) \;=:\; \kappa_1(g, K),
+\]
+which also dominates $1/g$. This proves \eqref{eq:gg-17}.
+\end{proof}
+
+\begin{remark}[Principally polarized varieties without a second Zarhin's trick]
+\label{rem:pp-direct}
+For any integer $G \ge 1$, set $n_G := 24(4G+1)$, $D_G := \#\GSp_{2G}(\Z/n_G\Z)$, and $S_G := \{p \le D_G\} \cup \{p \mid n_G\} \cup S_{\mathrm{mod}}(G) \cup \{\infty\}$ directly for dimension $G$ (rather than $8G$). When a $G$-dimensional abelian variety $(B, \lambda)$ over $\Q$ is already principally polarized (for instance $B = Z(A)$ in \cite{Goe26b}), Lemmas~\ref{lem:empty-exc}--\ref{lem:hodge-height} and Theorem~\ref{thm:stable-szpiro} apply directly to $(B, \lambda)$ using $K' = \Q(B[n_G])$ without passing to $Z(B)$ of dimension $8G$, yielding
+\[
+\hFal(B) \;\le\; \left(\frac{G}{2} + \varepsilon\right)\!\left(\sum_{p \in B_{\mathrm{mult}}(B/\Q)} \log p + \sum_{p \in B_{\mathrm{pg}}(B/\Q)} \log p\right) + \widetilde{C}_{\mathrm{Szp}}(G, \varepsilon),
+\]
+where $\Bad(B/\Q) \setminus S_G = B_{\mathrm{mult}}(B/\Q) \sqcup B_{\mathrm{pg}}(B/\Q)$ is partitioned via $K' = \Q(B[n_G])$.
+\end{remark}
+
+\section{From stable height to unstable \texorpdfstring{N\'eron}{Neron} height for \texorpdfstring{$g \ge 2$}{g >= 2}}
+\label{sec:unstable-high}
+
+We now pass from the stable height bound of Theorem~\ref{thm:stable-szpiro} to the unstable N\'eron Faltings height $\hFalt(A/K)$ for all $g \ge 2$. The local height jump $c_v$ below is Chai's base change conductor \cite{Cha00}. In the tame case, Edixhoven's filtration \cite{Edi92}, Chai's jump formula \cite{Cha00}, and Halle--Nicaise \cite{HN11} express $c_v$ as the sum of $u_v$ nonzero Edixhoven jumps in $(0, 1 - 1/e_v]$, which combined with $a_v = 2u_v + t_v \ge 2u_v$ (\cite[Expos\'e~IX]{SGA7}) yields $c_v \le (1 - 1/e_v)a_v/2$; an earlier Weil-restriction argument bounding $c_v \le \delta_{E/k}\dim A$ appeared in Lu's preprint \cite[Proposition~3.1]{Lu12} (withdrawn in 2014 due to an error in its main theorem). Proposition~\ref{prop:trace-dual} gives a direct, self-contained elementary proof of both the general bound $c_v \le g\delta/e$ (used at wild places above $S_G$) and the tame conductor refinement $c_v \le (1 - 1/e)a_v/2$ (via $2q \le a_v$) using trace-dual tangent lattices, independent of Premise~(V) and without invoking Edixhoven's filtration.
+
+\begin{proposition}[Trace-dual N\'eron Lie-lattice conductor bound]
+\label{prop:trace-dual}
+Let $A$ be a $g$-dimensional abelian variety over a number field $K$, let $v \in M_K^0$ be a finite place, and let $E := K'_w$ be the completion of the Galois semistable extension $K' = K(Z(A)[n_G])$ at a place $w \mid v$. Set $k := K_v$, $R := \calO_k$, $S := \calO_E$, $e := e(E/k)$, and $\delta := \ord_E \frakD_{E/k}$. Let $\calA_R$ and $\calA'_S$ denote the N\'eron models of $A_k$ over $R$ and $A_E$ over $S$, with Lie lattices $\Lambda$ and $\Lambda'$, respectively. Then the natural base-change map $\Lambda \otimes_R S \to \Lambda'$ is injective, and the local height jump
+\[
+c_v \;:=\; \frac{1}{e}\operatorname{length}_S\bigl(\Lambda' / (\Lambda \otimes_R S)\bigr)
+\]
+satisfies
+\begin{equation}
+\label{eq:cv-bounds}
+0 \;\le\; c_v \;\le\; \frac{g\delta}{e},
+\qquad\text{and}\qquad
+c_v \;\le\; \left(1 - \frac{1}{e}\right)\frac{a_v}{2}
+\quad\text{whenever $E/k$ is tamely ramified.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the N\'eron mapping property, there is a canonical base-change morphism of smooth group schemes inducing the identity on the generic fiber $A_E$. Its derivative $\Lambda \otimes_R S \to \Lambda'$ is a generic isomorphism between free $S$-modules, hence injective. Identify both lattices inside $\Lie(A)(k) \otimes_k E$ and write $\Lambda_S := \Lambda \otimes_R S \subseteq \Lambda'$.
+
+We first prove the two inclusions
+\begin{equation}
+\label{eq:trace-inclusions}
+\Tr_{E/k}(\Lambda') \;\subseteq\; \Lambda,
+\qquad
+\frakD_{E/k}\, \Lambda' \;\subseteq\; \Lambda_S.
+\end{equation}
+For the first inclusion, the summation morphism $\Sigma \colon \Res_{E/k}(A_E) \to A_k$ is defined over $k$, since after base change to an algebraic closure it adds all conjugate factors. Let $\calU \subset \calA'_S$ be an affine open neighborhood of the zero section in the N\'eron model of $A_E$ over $S$. Its Weil restriction $\Res_{S/R}(\calU)$ exists as a smooth affine $R$-scheme: choosing an $R$-basis of the finite free algebra $S$ and expanding the defining equations in that basis constructs $\Res_{S/R}(\calU)$ explicitly, and smoothness follows from the infinitesimal lifting criterion after tensoring with $S$. By the dual-numbers description of tangent spaces, the tangent $R$-module of $\Res_{S/R}(\calU)$ at zero is $\Lambda'$ viewed over $R$. By the N\'eron mapping property, the generic-fiber morphism $\Sigma$ extends over $R$ to $\Res_{S/R}(\calU) \to \calA_R$, and its derivative at zero yields $\Tr_{E/k}(\Lambda') \subseteq \Lambda$.
+
+For the second inclusion in \eqref{eq:trace-inclusions}, let $\{b_i\}$ be an $R$-basis of $S$ and let $\{b_i^*\}$ be the trace-dual $R$-basis of $\frakD_{E/k}^{-1}$. For any $z \in \Lambda'$ and $t \in \frakD_{E/k}$, we have $b_i^* t \in S$, hence $b_i^* t z \in \Lambda'$, and therefore
+\[
+t z \;=\; \sum_i b_i\,\Tr_{E/k}(b_i^* t z) \;\in\; \Lambda_S.
+\]
+Consequently every elementary divisor exponent of $\Lambda_S \subseteq \Lambda'$ is at most $\delta$, proving $0 \le c_v \le g\delta/e$.
+
+Now assume $E/k$ is tamely ramified. Since formation of the N\'eron model commutes with finite unramified base change, we may replace $k$ by the maximal unramified subextension of $E/k$; this leaves $\Lambda_S$, $e$, $a_v$, and the absolute inertia group unchanged. Thus $E/k$ is totally tamely ramified with cyclic Galois group $I$ of order $e \in R^\times$. Let $\kappa$ be the common residue field, set $W := \Lambda'/\frakm_S \Lambda'$, and put $q := g - \dim_\kappa W^I$. We claim that the image of $\Lambda_S$ in $W$ equals $W^I$: indeed, $\Lambda$ maps into $W^I$ because $I$ acts trivially on $\kappa$; conversely, lifting any $w \in W^I$ to $z \in \Lambda'$ and forming $e^{-1}\Tr_{E/k}(z) \in \Lambda$ via \eqref{eq:trace-inclusions} produces an element of $\Lambda$ reducing to $w$. Therefore $\Lambda_S \subseteq \Lambda'$ has exactly $q$ positive elementary divisor exponents, and each is at most $\delta = e - 1$, giving
+\[
+c_v \;\le\; \frac{q(e - 1)}{e} \;=\; \left(1 - \frac{1}{e}\right)q.
+\]
+
+It remains to show $2q \le a_v$. Let $C$ denote the identity component of the special fiber of the N\'eron model of $A_E$ over $S$, a semiabelian variety over $\kappa$. Its fixed subgroup scheme $C^I$ is smooth: lifts across any affine square-zero thickening exist globally by smoothness of $C$ (as $H^1$ vanishes on affines) and form an affine torsor under the tangent module tensored with the kernel, on which averaging over $I$ is well-defined because $e \in \kappa^\times$, producing an $I$-fixed lift. Its Lie algebra is $W^I$, so $\dim C^I = g - q$. Write $J_k$ for the absolute inertia group of $k$ and fix a prime $\ell$ distinct from $\operatorname{char}(\kappa)$. We claim that reduction induces an injection
+\begin{equation}
+\label{eq:tate-inj}
+(T_\ell A)^{J_k} \;\hookrightarrow\; T_\ell\bigl((C^I_{\bar\kappa})^\circ\bigr).
+\end{equation}
+Indeed, an inertia-invariant compatible system in $(T_\ell A)^{J_k}$ consists at each level of points defined over a finite unramified extension of $k$. Passing to the compositum with $E$ (still unramified over $E$) and reducing on the N\'eron model is equivariant, and since $E/k$ is totally ramified, $J_k$ surjects onto $I = \Gal(E/k)$ while acting trivially on $\bar\kappa$; thus every reduced point is fixed by $I$. Reduction on $\ell$-power torsion is injective because multiplication by $\ell$ is invertible on the formal kernel. Since $T_\ell(\Phi) = \varprojlim_m \Phi[\ell^m] = 0$ for any finite group $\Phi$ (any compatible $\ell$-power torsion tower in a finite group vanishes), applying this first to the component group of the N\'eron special fiber and then to the component group of $C^I_{\bar\kappa}$ forces the image into $(C^I_{\bar\kappa})^\circ$, proving \eqref{eq:tate-inj}.
+
+Finally, $H := (C^I_{\bar\kappa})^\circ$ is semiabelian: letting $T \subset C_{\bar\kappa}$ be the toric part and setting $T' := ((H \cap T)_{\mathrm{red}})^\circ$ (a subtorus), the map from $H/T'$ onto its image in the abelian quotient $C_{\bar\kappa}/T$ is a surjective homomorphism with finite kernel $(H \cap T)/T'$, so $H/T'$ is proper and hence an abelian variety. Consequently $T_\ell H$ has $\Z_\ell$-rank at most $2\dim H = 2(g - q)$ (a torus contributes its rank and an abelian variety twice its dimension). By \eqref{eq:tate-inj}, $\dim_{\Q_\ell}(V_\ell A)^{J_k} \le 2(g - q)$, whence the conductor exponent satisfies $a_v \ge 2g - \dim_{\Q_\ell}(V_\ell A)^{J_k} \ge 2q$. Combining $2q \le a_v$ with $c_v \le (1 - 1/e)q$ establishes \eqref{eq:cv-bounds}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  every node/.style={inner sep=1.8pt},
+  exclfill/.style={fill=red!13},
+  okfill/.style={fill=green!50!teal!24},
+  okhatch/.style={pattern=north east lines, pattern color=green!42!black!38},
+  difffill/.style={fill=blue!14!gray!18},
+  bndfill/.style={fill=green!45!teal!26},
+  callout/.style={draw=black!50, fill=white, rounded corners=2pt, inner sep=2.2pt, align=center, line width=0.45pt}
+]
+
+\begin{scope}[shift={(0.80, 0.68)}]
+  \node[font=\footnotesize\bfseries, anchor=south] at (2.92, 4.86)
+    {(a) Tame different--boundary cancellation};
+  \node[font=\fontsize{6.2}{7.4}\selectfont\itshape, text=black!70, anchor=south] at (2.92, 4.54)
+    {Local weight of $\tfrac{1}{d_K}\log N_v$ at bad $v \nmid S_G$ vs.\ ramification $e_v$};
+
+  \fill[difffill]
+    (0.45, 0) --
+    plot[domain=1:6.25, samples=60] ({0.45 + (\x - 1)*0.96}, {(1 - 1/\x)*3.40}) --
+    (5.49, 0) -- cycle;
+
+  \fill[bndfill]
+    plot[domain=1:6.25, samples=60] ({0.45 + (\x - 1)*0.96}, {(1 - 1/\x)*3.40}) --
+    (5.49, 3.40) -- (0.45, 3.40) -- cycle;
+  \fill[okhatch]
+    plot[domain=1:6.25, samples=60] ({0.45 + (\x - 1)*0.96}, {(1 - 1/\x)*3.40}) --
+    (5.49, 3.40) -- (0.45, 3.40) -- cycle;
+
+  \foreach \ev in {1,2,3,4,5,6} {
+    \pgfmathsetmacro{\xe}{0.45 + (\ev - 1)*0.96}
+    \draw[gray!30, dotted, line width=0.45pt] (\xe, 0) -- (\xe, 3.40);
+  }
+
+  \draw[blue!55!black, line width=1.15pt]
+    plot[domain=1:6.25, samples=60] ({0.45 + (\x - 1)*0.96}, {(1 - 1/\x)*3.40});
+
+  \draw[green!35!black, line width=1.35pt] (0.45, 3.40) -- (5.49, 3.40);
+
+  \foreach \ev in {1,2,3,4,5,6} {
+    \pgfmathsetmacro{\xe}{0.45 + (\ev - 1)*0.96}
+    \pgfmathsetmacro{\ye}{(1 - 1/\ev)*3.40}
+    \fill[blue!55!black] (\xe, \ye) circle (2.2pt);
+    \fill[green!35!black] (\xe-0.06, 3.40-0.06) rectangle (\xe+0.06, 3.40+0.06);
+  }
+
+  \draw[decorate, decoration={brace, amplitude=3.2pt, mirror}, black!75, line width=0.65pt]
+    (1.33, 1.74) -- (1.33, 3.36) node[midway, left=3.5pt, font=\fontsize{5.4}{6.5}\selectfont, text=green!30!black, fill=white, rounded corners=1.2pt, inner sep=1.2pt] {$\tfrac{1}{e_v}$};
+  \draw[decorate, decoration={brace, amplitude=3.2pt}, black!75, line width=0.65pt]
+    (1.49, 0.04) -- (1.49, 1.66) node[pos=0.68, right=3pt, font=\fontsize{5.4}{6.5}\selectfont, text=blue!55!black] {$1{-}\tfrac{1}{e_v}$};
+
+  \node[callout, draw=green!42!black, font=\fontsize{5.4}{6.4}\selectfont, inner sep=2.0pt, anchor=north west] at (1.56, 3.33)
+    {\textbf{Boundary $N^{(1)}$:} $1/e_v$\\ ($v \in B_{\mathrm{mult}}$ only)};
+
+  \node[callout, draw=blue!55!black, font=\fontsize{5.4}{6.4}\selectfont, inner sep=2.1pt, anchor=south east] at (5.48, 0.14)
+    {\textbf{Relative different $\mathfrak{D}_{K'/K}$:}\\
+     $1{-}1/e_v$ ($B_{\mathrm{pg}}$: $< 1$, no boundary)};
+
+  \node[font=\fontsize{6.6}{7.8}\selectfont\bfseries, text=green!32!black, anchor=south] at (3.12, 3.55)
+    {Exact sum: $(1 - 1/e_v) + 1/e_v = 1$ ($v \in B_{\mathrm{mult}}$)};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.80, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 4.28);
+
+  \foreach \ev in {1,2,3,4,5,6} {
+    \pgfmathsetmacro{\xe}{0.45 + (\ev - 1)*0.96}
+    \draw[line width=0.6pt] (\xe, 0) -- (\xe, -0.09);
+    \node[anchor=north, font=\scriptsize] at (\xe, -0.12) {$\ev$};
+  }
+  \node[anchor=north, font=\scriptsize] at (2.92, -0.45) {Tame ramification index $e_v = e(w|v)$};
+
+  \foreach \yv/\ylab in {0/$0$, 1.70/$\tfrac{1}{2}$, 3.40/$1$} {
+    \draw[line width=0.6pt] (0, \yv) -- (-0.09, \yv);
+    \node[anchor=east, font=\scriptsize] at (-0.12, \yv) {\ylab};
+  }
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.50, 2.10) {Normalized local weight};
+\end{scope}
+
+\begin{scope}[shift={(8.65, 0.68)}]
+  \node[font=\footnotesize\bfseries, anchor=south] at (2.82, 4.86)
+    {(b) Unstable N\'eron jump $c_v$ vs.\ conductor $a_v$};
+  \node[font=\fontsize{6.2}{7.4}\selectfont\itshape, text=black!70, anchor=south] at (2.82, 4.54)
+    {Why trace-dual $c_v \le \tfrac{1}{2}a_v$ closes $g \ge 2$ but fails at $g = 1$};
+
+  \fill[exclfill] (0, 0) -- (1.80, 0) -- (1.80, 1.18) -- (5.40, 3.54) -- (5.40, 4.25) -- (0, 4.25) -- cycle;
+
+  \fill[okfill]  (1.80, 0) -- (5.40, 0) -- (5.40, 3.54) -- (1.80, 1.18) -- cycle;
+  \fill[okhatch] (1.80, 0) -- (5.40, 0) -- (5.40, 3.54) -- (1.80, 1.18) -- cycle;
+
+  \foreach \av in {1,2,3,4,5,6} {
+    \pgfmathsetmacro{\xa}{\av * 0.90}
+    \draw[gray!28, dotted, line width=0.45pt] (\xa, 0) -- (\xa, 4.25);
+  }
+  \foreach \cv in {1,2,3} {
+    \pgfmathsetmacro{\yc}{\cv * 1.18}
+    \draw[gray!28, dotted, line width=0.45pt] (0, \yc) -- (5.40, \yc);
+  }
+
+  \draw[green!35!black, line width=1.15pt] (1.80, 0) -- (1.80, 0.59);
+  \draw[red!65!black, line width=1.15pt] (1.80, 1.18) -- (5.40, 3.54);
+  \fill[green!35!black] (0, 0) circle (2.2pt);
+  \fill[green!35!black] (0.90, 0) circle (2.2pt);
+
+  \draw[green!40!black, densely dashed, line width=0.95pt] (0.90, 0) -- (3.06, 4.25);
+  \node[font=\fontsize{5.4}{6.4}\selectfont\bfseries, text=green!35!black, sloped, rotate=63.0, anchor=south]
+    at (1.70, 1.82) {$g{=}3$: $\tfrac{3}{2}(a_v{-}1)$};
+
+  \draw[green!35!black, line width=1.30pt] (0.90, 0) -- (4.14, 4.25);
+  \node[font=\fontsize{5.4}{6.4}\selectfont\bfseries, text=green!30!black, sloped, rotate=52.7, anchor=south]
+    at (3.32, 3.26) {$g{=}2$: $a_v{-}1$};
+
+  \fill[white] (1.80, 1.18) circle (2.5pt);
+  \draw[green!35!black, line width=1.0pt] (1.80, 1.18) circle (2.5pt);
+
+  \draw[red!70!black, line width=1.45pt] (0.90, 0) -- (1.80, 0.59);
+  \fill[red!70!black] (1.80, 0.59) circle (2.2pt);
+
+  \node[font=\fontsize{5.4}{6.4}\selectfont\bfseries, text=black!85, sloped, rotate=33.2, anchor=south]
+    at (3.52, 2.40) {$c_v = \tfrac{1}{2}a_v$};
+
+  \draw[<->, red!70!black, line width=0.95pt] (1.80, 0.65) -- (1.80, 1.11);
+  \node[font=\fontsize{5.2}{6.2}\selectfont\bfseries, text=red!70!black, fill=white, draw=red!55!black, rounded corners=1.5pt, line width=0.45pt, inner sep=1.6pt, anchor=west]
+    at (1.92, 0.88) {gap $\tfrac{1}{2}$};
+
+  \node[callout, draw=red!65!black, font=\fontsize{5.0}{6.0}\selectfont, inner sep=1.8pt, anchor=south west] (g1cut) at (2.06, 0.14)
+    {\textbf{\color{red!65!black}tame $g{=}1$ ($a_v{\le}2$):} $\tfrac{1}{2}(a_v{-}1)$};
+  \draw[->, red!65!black, line width=0.65pt] (g1cut.west) -- (1.85, 0.55);
+
+  \node[callout, draw=red!55!black, font=\fontsize{5.3}{6.4}\selectfont, inner sep=2.0pt, anchor=north west] at (0.08, 4.19)
+    {\textbf{\color{red!65!black}Excluded} (trace-dual):\\
+     $c_v > \tfrac{1}{2}a_v$ (and $>\tfrac{e_v{-}1}{2e_v}a_v$),\\
+     or $c_v > 0$ for $a_v \le 1$};
+
+  \node[callout, draw=green!42!black, font=\fontsize{4.7}{5.7}\selectfont, inner sep=1.7pt, anchor=south east] at (5.38, 0.72)
+    {\textbf{\color{green!32!black}Feasible ($c_v \le \tfrac{1}{2}a_v$):}\\
+     $\le \tfrac{g}{2}(a_v{-}1)$ for $g \ge 2$\\
+     $g{=}1$ uses $\mathbb{P}^1\!\setminus\!\{0,1,\infty\}$};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.72, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 4.28);
+
+  \foreach \av in {0,1,2,3,4,5,6} {
+    \pgfmathsetmacro{\xa}{\av * 0.90}
+    \draw[line width=0.6pt] (\xa, 0) -- (\xa, -0.09);
+    \node[anchor=north, font=\scriptsize] at (\xa, -0.12) {$\av$};
+  }
+  \node[anchor=north, font=\scriptsize] at (2.82, -0.45) {Local conductor exponent $a_v = \operatorname{ord}_v \mathfrak{f}_{A/K}$};
+
+  \foreach \cv/\clab in {0/$0$, 1/$1$, 2/$2$, 3/$3$} {
+    \pgfmathsetmacro{\yc}{\cv * 1.18}
+    \draw[line width=0.6pt] (0, \yc) -- (-0.09, \yc);
+    \node[anchor=east, font=\scriptsize] at (-0.12, \yc) {\clab};
+  }
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.46, 2.10) {Unstable jump $c_v$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Local arithmetic inequalities at tame bad places $v \nmid S_G$. (a)~In Lemma~\ref{lem:disc-boundary}, the relative different weight $1 - 1/e_v$ and the truncated boundary weight $1/e_v$ sum identically to~$1$ at every $v \in B_{\mathrm{mult}}(A/K)$, while $v \in B_{\mathrm{pg}}(A/K)$ contributes strictly less than~$1$. (b)~In Proposition~\ref{prop:trace-dual}, the proved trace-dual upper envelope $c_v \le \frac{1}{2}a_v$ (with $c_v = 0$ for $a_v \le 1$) lies inside the available conductor slack $\frac{g}{2}(a_v - 1)$ for every $g \ge 2$ and $a_v \ge 2$, whereas at $g = 1$ the slack line $\frac{1}{2}(a_v - 1)$ falls short by $1/2$, necessitating the three-marked-line proof in Section~\ref{sec:elliptic}.}
+\label{fig:local-budget}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hindry-szpiro} for $g \ge 2$]
+Taking determinants of the dualized cotangent base-change maps between $\omega_A$ over $\calO_K$ and $\omega_{A_{K'}}$ over $\calO_{K'}$ gives the exact global jump identity (valid in every dimension $g \ge 1$)
+\begin{equation}
+\label{eq:height-jump}
+\hFalt(A/K) - \hFal(A) \;=\; \frac{1}{d_K}\sum_{v \in M_K^0} c_v \log N_v \;\ge\; 0.
+\end{equation}
+In detail, the determinant Hodge line $\omega_{A_{K'}}$ injects into $\omega_A \otimes_{\calO_K} \calO_{K'}$ with local quotient length $e_v c_v$ at every $w \mid v$ by dualizing $\Lambda \otimes_R S \hookrightarrow \Lambda'$; the archimedean metric identifications are isometries; summing over $w \mid v$ using Galois conjugacy and $\sum_{w \mid v} e_v f(w|v) = [K':K]$, then dividing by $[K':\Q]$, yields \eqref{eq:height-jump}. In particular $\hFal(A) \le \hFalt(A/K)$.
+
+We bound the finite places in \eqref{eq:height-jump} in two ranges:
+\begin{itemize}
+\item \emph{Places $v \mid p$ with $p \in S_G$.} Combining the first inequality of \eqref{eq:cv-bounds} with the wild different estimate \eqref{eq:wild-diff} gives $c_v \le g\delta/e_v \le g\, e(v|p)(1 + \log_p D_G)$ (where $e_v = e(w|v)$ is the common ramification index above $v$). Summing over all $v \mid p$ via $\sum_{v \mid p} e(v|p) f(v|p) = d_K$ shows that the total contribution of places above $S_G$ to \eqref{eq:height-jump} is bounded by $g C_{\mathrm{disc}}(g) = O_g(1)$, independently of $K$ and $A$.
+\item \emph{Places $v \nmid S_G$.} Here $K'/K$ is at most tamely ramified, so Proposition~\ref{prop:trace-dual} gives $c_v \le (1 - 1/e_v) a_v/2$. If $a_v = 0$ or $a_v = 1$, then $2q \le a_v$ forces the integer $q = 0$, hence $c_v = 0$. If $a_v \ge 2$, then because $g \ge 2$,
+\[
+c_v \;\le\; \frac{a_v}{2} \;\le\; \frac{g}{2}(a_v - 1).
+\]
+\end{itemize}
+Adding \eqref{eq:height-jump} to Theorem~\ref{thm:stable-szpiro} \eqref{eq:stable-szpiro}---noting that every $v \in B_{\mathrm{mult}}(A/K) \sqcup B_{\mathrm{pg}}(A/K)$ has $a_v \ge 1$---we see that at every place $v \nmid S_G$ with $a_v = 1$ the combined coefficient of $d_K^{-1}\log N_v$ is at most $g/2 + \varepsilon = (g/2 + \varepsilon)a_v$, while at every $v \nmid S_G$ with $a_v \ge 2$ the combined coefficient is at most
+\[
+\left(\frac{g}{2} + \varepsilon\right) + \frac{g}{2}(a_v - 1) \;=\; \frac{g}{2} a_v + \varepsilon \;\le\; \left(\frac{g}{2} + \varepsilon\right) a_v.
+\]
+Absorbing the $O_g(1)$ wild-prime contribution into $C_{\mathrm{HS}}(g, d, \varepsilon)$ establishes \eqref{eq:hindry-main} for all $g \ge 2$.
+\end{proof}
+
+\section{Elliptic curves and the three-marked line (\texorpdfstring{$g = 1$}{g = 1})}
+\label{sec:elliptic}
+
+In dimension $g = 1$, the arithmetic inequality $a_v/2 \le \frac{g}{2}(a_v - 1)$ fails at additive primes with $a_v = 2$ (Figure~\ref{fig:local-budget}(b)). We instead retain the local invariant cancellation directly on the three-marked line $(\PP^1, \{0, 1, \infty\})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hindry-szpiro} for $g = 1$]
+Let $K$ be a number field with $d_K = [K:\Q] \le d$, and let $E/K$ be an elliptic curve. The lower bound $\hFal(E) \le \hFalt(E/K)$ already holds by \eqref{eq:height-jump}. Choose a nonzero invariant differential $\xi \in H^0(E, \Omega^1_{E/K})$, with associated invariants $C_4 := c_4(E, \xi)$, $C_6 := c_6(E, \xi)$, and $\Delta_E := \Delta(E, \xi)$ satisfying
+\[
+C_4^3 \;=\; C_6^2 + 1728\,\Delta_E.
+\]
+At each finite place $v \in M_K^0$, write $\xi = t_v \xi_v$ where $\xi_v$ is a local minimal Weierstrass differential generating the invariant differentials of the N\'eron model over $\calO_{K_v}$. The minimal invariants are $t_v^4 C_4$, $t_v^6 C_6$, and $t_v^{12}\Delta_E$; let $u_v := \ord_v(t_v^4 C_4) \ge 0$ and $b_v := \ord_v(t_v^6 C_6) \ge 0$ (allowing $+\infty$ if zero), and put
+\[
+m_v \;:=\; \min(3 u_v,\, 2 b_v) \;<\; \infty.
+\]
+We recall standard facts from the theory of minimal Weierstrass models \cite[Ch.~IV, \S9]{Sil94}: at good reduction the minimal discriminant is a unit; at multiplicative reduction $t_v^4 C_4$ is a unit; and at additive reduction the conductor exponent satisfies $a_v \ge 2$ (which also follows from the absence of prime-to-$p_v$ torsion on an additive connected special fiber via the reduction argument of \eqref{eq:tate-inj} over $K_v$).
+
+Define the global quantities
+\begin{align*}
+\calT_E &\;:=\; \frac{1}{d_K}\!\left(\sum_{\sigma \colon K \hookrightarrow \C} \log\max\bigl(|\sigma C_4|^3,\, |\sigma C_6|^2\bigr) + 12\sum_{v \in M_K^0} \ord_v(t_v)\log N_v\right), \\
+\calM_E &\;:=\; \frac{1}{d_K}\sum_{v \in M_K^0} m_v \log N_v.
+\end{align*}
+By the product formula, $\calT_E$ is independent of the choice of $\xi$. Comparing place by place with the standard absolute logarithmic Weil height on $\PP^1$ gives
+\begin{equation}
+\label{eq:elliptic-height-comp}
+h\bigl([C_4^3 : C_6^2]\bigr) \;=\; \calT_E - \calM_E
+\qquad\text{and}\qquad
+12\,\hFalt(E/K) \;\le\; \calT_E + O(1).
+\end{equation}
+Indeed, for the second inequality, the finite terms of $12\,\hFalt(E/K)$ match $12 d_K^{-1}\sum_v \ord_v(t_v)\log N_v$ identically. At a complex embedding $\sigma \colon K \hookrightarrow \C$, choose a Siegel-reduced period $\tau$ and write $\xi = z\,du$ on $\C/(\Z + \tau\Z)$. In our Deligne normalization, $\|\xi\|_\sigma^2 = (2\pi)^{-1}\int_{\C/(\Z+\tau\Z)} |z|^2\,|du \wedge d\bar u| = |z|^2 \operatorname{Im}\tau / \pi$. Since $c_4(E, z\,du) = z^{-4} c_4(E, du)$ and $c_6(E, z\,du) = z^{-6} c_6(E, du)$, the term $-12\log|z|$ appears identically on both sides of $12\,\hFalt(E/K) \le \calT_E + O(1)$. For $du$, the invariants $c_4(E, du)$ and $c_6(E, du)$ are fixed nonzero multiples of the Eisenstein series $E_4(\tau)$ and $E_6(\tau)$; on the fundamental domain, $\max(|E_4(\tau)|^3, |E_6(\tau)|^2)$ is bounded below by a positive absolute constant (since the modular discriminant $\Delta(\tau) \neq 0$ on the upper half-plane and $E_4, E_6 \to 1$ at the cusp) while $\operatorname{Im}\tau \ge \sqrt{3}/2$, proving the archimedean bound uniformly.
+
+Next, for every $v \nmid 6$, minimality forces $m_v < 12$: in the short Weierstrass model $y^2 = x^3 - (c_{4,v}/48)x - c_{6,v}/864$ formed from the minimal invariants $c_{4,v} = t_v^4 C_4$ and $c_{6,v} = t_v^6 C_6$, the discriminant is $(c_{4,v}^3 - c_{6,v}^2)/1728 = \Delta_{\min,v}$ over $K_v$; if $u_v \ge 4$ and $b_v \ge 6$ at $v \nmid 6$, rescaling $(x, y)$ by $(\pi_v^2, \pi_v^3)$ would yield an integral model with discriminant valuation smaller by $12$, contradicting minimality. At $v \mid 6$, accounting for the denominators $48$ and $864$ gives
+\[
+m_v \;<\; \max\bigl\{12 + 3\ord_v(48),\; 12 + 2\ord_v(864)\bigr\},
+\]
+so by the local degree formula $\sum_{v \mid p} e(v|p) f(v|p) = d_K$, the normalized sum of $(1 + m_v)\log N_v$ over all $v \mid 6$ is $O(1)$ independently of $K$ and $E$.
+
+\emph{Case 1: $C_4 C_6 = 0$.} Then $[C_4^3 : C_6^2] \in \{0, \infty\}$ has height $0$, so $\calT_E = \calM_E$ by \eqref{eq:elliptic-height-comp}. At every $v \nmid 6$ with $m_v > 0$, both minimal invariants vanish modulo $v$, so the reduction is additive ($a_v \ge 2$) and $m_v < 12 \le 6 a_v$. Hence $\calT_E = \calM_E \le 6\calF_K(E) + O(1)$, and dividing by $12$ gives $\hFalt(E/K) \le \frac{1}{2}\calF_K(E) + O(1)$, which proves \eqref{eq:hindry-main}.
+
+\emph{Case 2: $C_4 C_6 \neq 0$.} Put $x := [C_4^3 : C_6^2] \in (\PP^1 \setminus \{0, 1, \infty\})(K)$. For each $v \nmid 6$, let $R_v \in \{0, 1\}$ indicate whether $x \bmod v \in \{0, 1, \infty\}$ after local cancellation. We verify the local inequality
+\begin{equation}
+\label{eq:local-elliptic}
+R_v + m_v - u_v - b_v \;\le\; a_v
+\qquad (v \nmid 6).
+\end{equation}
+\begin{itemize}
+\item At good reduction ($a_v = 0$), $1728\Delta_{\min,v}$ is a unit, so $m_v = 0$ and $x \bmod v \in \{0, 1, \infty\}$ can occur only if $u_v + b_v \ge 1$, giving $R_v - u_v - b_v \le 0 = a_v$.
+\item At multiplicative reduction ($a_v = 1$), $u_v = 0$, hence $m_v = 0$ and $R_v + m_v - u_v - b_v \le R_v \le 1 = a_v$.
+\item At additive reduction ($a_v \ge 2$), $u_v \ge m_v/3$ and $b_v \ge m_v/2$ give $u_v + b_v \ge 5 m_v/6$, so the integer $m_v - u_v - b_v \le m_v/6 < 2$ is at most $1$; hence $R_v + m_v - u_v - b_v \le 1 + 1 = 2 \le a_v$, establishing \eqref{eq:local-elliptic}.
+\end{itemize}
+
+Set $R := d_K^{-1}\sum_{v \nmid 6} R_v \log N_v$. Applying the product formula separately to $C_4$ and $C_6$ (using $u_v = \ord_v(C_4) + 4\ord_v(t_v)$ and $b_v = \ord_v(C_6) + 6\ord_v(t_v)$) and bounding each archimedean term by $\log\max(|\sigma C_4|^3, |\sigma C_6|^2)$ with weights $1/3$ and $1/2$ gives
+\[
+\frac{1}{d_K}\sum_{v \in M_K^0} u_v \log N_v \;\le\; \frac{\calT_E}{3},
+\qquad
+\frac{1}{d_K}\sum_{v \in M_K^0} b_v \log N_v \;\le\; \frac{\calT_E}{2}.
+\]
+Summing \eqref{eq:local-elliptic} over $v \nmid 6$ (absorbing the $O(1)$ places $v \mid 6$) therefore yields
+\begin{equation}
+\label{eq:R-plus-M}
+R + \calM_E \;\le\; \frac{5}{6}\,\calT_E + \calF_K(E) + O(1).
+\end{equation}
+
+Finally, apply \cite[Corollary~1.1, p.~3]{OAI26} (the three-marked-line specialization of Premise~(V) to $(\PP^1, \{0, 1, \infty\})$ over $\Q$, which already incorporates field enlargement from $\Q(x)$ to $K$ and furnishes an effectively computable constant) with degree bound $d$ and rational parameter $\eta' := \eta/(1 - \eta) > 0$, where $0 < \eta < 1/6$ is chosen small enough that $(2 - 12\eta)^{-1} \le 1/2 + \varepsilon$. Since $N_K^{(1)}(\{0, 1, \infty\}, x) \le R + O(1)$ (absorbing the bounded contribution of places $v \mid 6$), multiplying \cite[Corollary~1.1]{OAI26} by $(1 - \eta)$ gives
+\[
+(1 - \eta)(\calT_E - \calM_E) \;=\; (1 - \eta)\, h(x) \;\le\; d(K) + R + O_{d,\eta}(1).
+\]
+Adding this to \eqref{eq:R-plus-M} cancels $R$ and yields
+\[
+\left(\frac{1}{6} - \eta\right)\calT_E + \eta\,\calM_E \;\le\; d(K) + \calF_K(E) + O_{d,\eta}(1).
+\]
+Discarding $\eta\,\calM_E \ge 0$, dividing by $12(1/6 - \eta) = 2 - 12\eta$, invoking \eqref{eq:elliptic-height-comp}, and noting $d(K) + \calF_K(E) \ge 0$ gives
+\[
+\hFalt(E/K) \;\le\; \frac{1}{2 - 12\eta}\bigl(d(K) + \calF_K(E)\bigr) + O_{d,\eta}(1) \;\le\; \left(\frac{1}{2} + \varepsilon\right)\!\bigl(d(K) + \calF_K(E)\bigr) + O_{d,\varepsilon}(1),
+\]
+completing the proof of Theorem~\ref{thm:hindry-szpiro} for $g = 1$ (moreover, since the archimedean constant in \eqref{eq:elliptic-height-comp}, the $v \mid 6$ terms, and the constant in \cite[Corollary~1.1]{OAI26} are all explicitly boundable, the resulting constant $C_{\mathrm{HS}}(1, d, \varepsilon)$ is effectively computable).
+\end{proof}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorem~\ref{thm:hindry-szpiro} establishes Hindry's (2007) generalized Szpiro conjecture \cite[Conjecture~3.4, eq.~(3.21)]{Hin07} in its conjectured leading slope $g/2 + \varepsilon$ for every dimension $g \ge 1$ and every bounded-degree number field (in terms of $d(K) + \calF_K(A)$) without semistability, building on the December 2026 bounded-degree truncated Vojta preprint \cite{OAI26}. Along the way, Corollary~\ref{cor:master-gg} resolves the semistable linear and weak generalized Szpiro conjectures of Gao and Gu (August 2026 preprint \cite[Conjectures~1.7 and~12.1]{GG26}) and supplies the non-semistable master Szpiro--discriminant inequality over $\Q$ \eqref{eq:master-Q}. In a companion preprint \cite{Goe26b}, we develop a mixed-characteristic ideal-power jet and lattice box-coset method that converts any linear bound of the shape \eqref{eq:master-Q} unconditionally into higher-dimensional Merel uniform torsion boundedness and the uniform Lang--Silverman height lower bound conjecture in all dimensions.
+
+Two natural boundaries of our method point directly to open questions for future work.
+
+\smallskip\noindent\textbf{Open Question 6.1 (Effective additive constants for $g \ge 2$).}\nopagebreak\par\smallskip\noindent
+While our Section~\ref{sec:elliptic} argument for $g = 1$ yields an effectively computable constant $C_{\mathrm{HS}}(1, d, \varepsilon)$ via \cite[Corollary~1.1, p.~3]{OAI26}, for $g \ge 2$ the Noetherian descent onto the geometric open locus $U = X \setminus E(X, D)$ in \cite[Theorem~B]{OAI26} does not provide an algorithm to compute the additive term $C_{\mathrm{Voj}}(g, d, \varepsilon)$ (\cite[p.~4]{OAI26}). Consequently, our proof does not yield a computable algorithm for $C_{\mathrm{HS}}(g, d, \varepsilon)$ or $C_{\mathrm{Szp}}(g, d, \varepsilon)$ when $g \ge 2$. Can one obtain an effectively computable constant $C_{\mathrm{HS}}(g, d, \varepsilon)$ in \eqref{eq:hindry-main} for $g \ge 2$---for example, by pairing explicit bigness and effective Arakelov-inequality bounds on toroidal compactifications of $\calA_G(n_G)$ with an effective stratification along boundary components?
+
+\smallskip\noindent\textbf{Open Question 6.2 (Optimality of the leading slope $g/2$ for $g \ge 2$).}\nopagebreak\par\smallskip\noindent
+Theorem~\ref{thm:hindry-szpiro} achieves Hindry's conjectured slope $g/2 + \varepsilon$ for every $g \ge 1$, matching Brunebarbe's geometric Arakelov coefficient $g/2$ on $\calA_g(n)$ (applied in dimension $G = 8g$ and divided by $8$) and the classical Szpiro slope $1/2$ for elliptic curves. For $g \ge 2$, what is the infimum $\sigma(g)$ of slopes $\sigma$ for which $\hFalt(A/K) \le \sigma\bigl(d(K) + \calF_K(A)\bigr) + O_{g,d,\sigma}(1)$ holds over number fields---in particular, does $\sigma(g)$ equal $g/2$, or can it be strictly smaller (noting that $g$-fold powers $E^g$ of an elliptic curve scale both $\hFalt$ and $\calF_K$ by $g$ and thus exhibit ratio $1/2$ rather than $g/2$)?
+
+\smallskip
+Answering Open Question~6.2 would determine the sharp asymptotic height--conductor slope in higher dimension, while answering Open Question~6.1 would, combined with the explicit recursive reductions in \cite{Goe26b}, yield effective bounds for uniform torsion and canonical heights across all dimensions.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem[AVA17]{AVA17}
+D.~Abramovich and A.~V\'arilly-Alvarado,
+\emph{Level structures on abelian varieties and Vojta's conjecture},
+Compos.\ Math.\ \textbf{153} (2017), no.~2, 373--394.
+
+\bibitem[AVA18]{AVA18}
+D.~Abramovich and A.~V\'arilly-Alvarado,
+\emph{Level structures on abelian varieties, Kodaira dimensions, and Lang's conjecture},
+Adv.\ Math.\ \textbf{329} (2018), 523--540.
+
+\bibitem[Bru20a]{Bru20a}
+Y.~Brunebarbe,
+\emph{A strong hyperbolicity property of locally symmetric varieties},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{53} (2020), no.~6, 1545--1560
+(preprint version \texttt{arXiv:1606.03972v1}).
+
+\bibitem[Bru20b]{Bru20b}
+Y.~Brunebarbe,
+\emph{Increasing hyperbolicity of varieties supporting a variation of Hodge structures with level structures},
+preprint (2020), \texttt{arXiv:2007.12965}.
+
+\bibitem[Cha00]{Cha00}
+C.-L.~Chai,
+\emph{N\'eron models for semiabelian varieties: congruence and change of base field},
+Asian J.\ Math.\ \textbf{4} (2000), no.~4, 715--736.
+
+\bibitem[Del87]{Del87}
+P.~Deligne,
+\emph{Un th\'eor\`eme de finitude pour la monodromie},
+in \emph{Discrete Groups in Geometry and Analysis} (New Haven, Conn., 1984),
+Progr.\ Math.\ \textbf{67}, Birkh\"auser, Boston, 1987, pp.~1--19.
+
+\bibitem[Edi92]{Edi92}
+B.~Edixhoven,
+\emph{N\'eron models and tame ramification},
+Compos.\ Math.\ \textbf{81} (1992), no.~3, 291--306.
+
+\bibitem[Fal83a]{Fal83a}
+G.~Faltings,
+\emph{Arakelov's theorem for abelian varieties},
+Invent.\ Math.\ \textbf{73} (1983), no.~3, 337--347.
+
+\bibitem[Fal83b]{Fal83b}
+G.~Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent.\ Math.\ \textbf{73} (1983), no.~3, 349--366.
+
+\bibitem[FC90]{FC90}
+G.~Faltings and C.-L.~Chai,
+\emph{Degeneration of Abelian Varieties},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{22},
+Springer-Verlag, Berlin, 1990.
+
+\bibitem[Fre89]{Fre89}
+G.~Frey,
+\emph{Links between solutions of $A - B = C$ and elliptic curves},
+in \emph{Number Theory} (Ulm, 1987),
+Lecture Notes in Math.\ \textbf{1380}, Springer-Verlag, Berlin, 1989, pp.~31--62.
+
+\bibitem[GG26]{GG26}
+Z.~Gao and K.~Gu,
+\emph{Uniformity in rational torsion and small points on abelian varieties},
+preprint (August 31, 2026), \texttt{arXiv:2608.22285v2}.
+
+\bibitem[Goe26b]{Goe26b}
+D.~Goel,
+\emph{Higher-dimensional Merel torsion bounds and the uniform Lang--Silverman conjecture for abelian varieties over number fields},
+companion preprint (December 2026).
+
+\bibitem[SGA7]{SGA7}
+A.~Grothendieck,
+\emph{Mod\`eles de N\'eron et monodromie},
+in \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA~7~I)},
+Lecture Notes in Math.\ \textbf{288}, Springer-Verlag, Berlin, 1972, Expos\'e~IX, pp.~313--523.
+
+\bibitem[HN11]{HN11}
+L.~H.~Halle and J.~Nicaise,
+\emph{Jumps and monodromy of abelian varieties},
+Doc.\ Math.\ \textbf{16} (2011), 937--968.
+
+\bibitem[Hin07]{Hin07}
+M.~Hindry,
+\emph{Why is it difficult to compute the Mordell--Weil group?},
+in \emph{Diophantine Geometry},
+CRM Series \textbf{4}, Edizioni della Normale, Pisa, 2007, pp.~197--219.
+
+\bibitem[HS00]{HS00}
+M.~Hindry and J.~H.~Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics \textbf{201},
+Springer-Verlag, New York, 2000.
+
+\bibitem[Hua26]{Hua26}
+C.~Huang,
+\emph{Differential algebra and rational torsion points on abelian varieties},
+preprint (December 5, 2026), \texttt{arXiv:2612.08671v1}.
+
+\bibitem[Igu72]{Igu72}
+J.-I.~Igusa,
+\emph{Theta Functions},
+Grundlehren der mathematischen Wissenschaften \textbf{194},
+Springer-Verlag, Berlin--New York, 1972.
+
+\bibitem[dJS22]{dJS22}
+R.~de~Jong and F.~Shokrieh,
+\emph{Faltings height and N\'eron--Tate height of a theta divisor},
+Compos.\ Math.\ \textbf{158} (2022), no.~1, 1--32.
+
+\bibitem[Lin26]{Lin26}
+F.~Lin,
+\emph{Uniform boundedness of rational torsion for abelian varieties over global function fields},
+preprint (December 8, 2026), \mbox{\url{https://hexagonmath.org/2612.00754}}
+
+\bibitem[LY26]{LY26}
+N.~Looper and J.~W.~Yap,
+\emph{Uniform boundedness of small points on abelian varieties over function fields},
+preprint (March 24, 2026), \texttt{arXiv:2603.23396v1}.
+
+\bibitem[Lu12]{Lu12}
+H.~Lu,
+\emph{Uniform bounds of base change conductors and link with the generalized Szpiro conjecture},
+preprint (2012), \texttt{arXiv:1211.0451v1} (withdrawn in v2, March 2014).
+
+\bibitem[OAI26]{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint (December 11, 2026; commit \texttt{0a7d702}),\newline \mbox{\url{https://github.com/openai/math}}
+
+\bibitem[Pas26]{Pas26}
+H.~Pasten,
+\emph{Improved bounds for Szpiro's conjecture},
+preprint (September 15, 2026), \texttt{arXiv:2609.17390}.
+
+\bibitem[Paz12]{Paz12}
+F.~Pazuki,
+\emph{Theta height and Faltings height},
+Bull.\ Soc.\ Math.\ France \textbf{140} (2012), no.~1, 19--49.
+
+\bibitem[Ray85]{Ray85}
+M.~Raynaud,
+\emph{Hauteurs et isog\'enies},
+in \emph{S\'eminaire sur les pinceaux arithm\'etiques: la conjecture de Mordell},
+Ast\'erisque \textbf{127} (1985), pp.~199--234.
+
+\bibitem[Ser79]{Ser79}
+J.-P.~Serre,
+\emph{Local Fields},
+Graduate Texts in Mathematics \textbf{67},
+Springer-Verlag, New York, 1979.
+
+\bibitem[ST68]{ST68}
+J.-P.~Serre and J.~Tate,
+\emph{Good reduction of abelian varieties},
+Ann.\ of Math.\ (2) \textbf{88} (1968), 492--517.
+
+\bibitem[Sil94]{Sil94}
+J.~H.~Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics \textbf{151},
+Springer-Verlag, New York, 1994.
+
+\bibitem[Szp90]{Szp90}
+L.~Szpiro,
+\emph{Discriminant et conducteur des courbes elliptiques},
+in \emph{S\'eminaire sur les pinceaux de courbes elliptiques},
+Ast\'erisque \textbf{183} (1990), pp.~7--18.
+
+\bibitem[Voj98]{Voj98}
+P.~Vojta,
+\emph{A more general abc conjecture},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{1998}, no.~21, 1103--1116.
+
+\bibitem[Zar74]{Zar74}
+Yu.~G.~Zarhin,
+\emph{A remark on endomorphisms of abelian varieties over function fields of finite characteristic},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), 471--474.
+
+\end{thebibliography}
+
+\end{document}
