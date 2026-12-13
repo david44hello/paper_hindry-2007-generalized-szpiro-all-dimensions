@@ -2,6 +2,8 @@
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Version:** 1.01 (First version: December 12, 2026; This version: December 12, 2026)  
+**Zenodo DOI (v1.01):** [10.5281/zenodo.25143999](https://doi.org/10.5281/zenodo.25143999) ([all versions: 10.5281/zenodo.25143998](https://doi.org/10.5281/zenodo.25143998))  
+**Hexagon:** [hexagon:2612.01591](https://hexagonmath.org/2612.01591)  
 
 ## Abstract
 
