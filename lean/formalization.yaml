@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: Trace-dual DVR lattice inclusion, tame inertia averaging, and Smith-normal-form conductor bounds
+  description: >-
+    Lean proves TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound,
+    formalizing the pure commutative-algebra and representation-theoretic core
+    of Section 4 (Proposition 4.1, equations (4.1)-(4.2), and the g >= 2 tame
+    conductor absorption step) in Hindry's (2007) Generalized Szpiro Conjecture
+    Holds in All Dimensions. Both the compared statement and its standalone
+    proof use only Mathlib definitions, zero custom interface structures, and
+    zero custom axioms, working completely coordinate-free over any discrete
+    valuation ring S with uniformizer pi (Irreducible pi), maximal ideal
+    m = Ideal.span {pi}, residue field kappa = S / m, and any finite-rank free
+    S-module M (with g = Module.finrank S M and canonical residue vector space
+    W = QuotSMulTop pi M = M / pi M): (1) taking the first inclusion in (4.2),
+    Tr(M) subseteq Lambda, and the trace-dual expansion
+    (pi^delta) . z = sum_i b_i . Tr(d_i . z) as inputs, Lean proves the second
+    inclusion (pi^delta) . M subseteq Lambda_S = Submodule.span S Lambda, the
+    finite DVR length bound Module.length S (M / Lambda_S) <= g * delta
+    (justifying conversion via .toNat to real numbers), and for every e >= 1,
+    0 <= c_v <= g * delta / e where c_v = (Module.length S (M / Lambda_S)).toNat / e;
+    and (2) for any finite group I of tame order ((Fintype.card I : kappa) != 0)
+    acting S-linearly on W and any submodule Lambda_S subseteq M satisfying the
+    hypotheses (pi^delta) . M subseteq Lambda_S, I-fixed reduction image, and
+    closure under I-orbit sums sum_{sigma in I} sigma . w, Lean proves that the
+    reduction image of Lambda_S in W equals the I-fixed subspace W^I, derives
+    Module.length S (M / Lambda_S) <= q * delta via Smith normal form where
+    q = g - Module.finrank kappa W^I, deduces c_v <= (1 - 1/e) * q when
+    delta = |I| - 1 (with e = |I|), deduces c_v <= (1 - 1/e) * (a_v / 2) under
+    the numerical hypothesis 2q <= a_v, and for g >= 2 and eps > 0 proves
+    a_v <= 1 -> q = 0 and c_v = 0, a_v >= 2 -> c_v <= a_v / 2 <= (g/2)(a_v - 1),
+    and (if a_v = 0 then 0 else g/2 + eps) + c_v <= (g/2 + eps) * a_v. Neron
+    models, Weil restriction Res_{S/R}, the geometric semiabelian special-fiber
+    argument (TeX lines 710-717, including the l-adic Tate-module injection
+    eq. (4.3) at lines 711-714 and derivation of 2q <= a_v at line 717), abelian
+    varieties, Faltings/theta/Weil heights, Siegel moduli spaces, toroidal
+    compactifications, Theorem 1.1 (line 296), Corollary 1.2 (line 309),
+    Sections 3 and 5, and 30 separate supporting HindrySzpiro declarations
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11G10, 14K15, 13F30]
+sources:
+- title: Hindry's (2007) Generalized Szpiro Conjecture Holds in All Dimensions
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25143998
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25143998
+  relationship: formalizes
+  note: >-
+    Public v1.01 TeX
+    (Goel_Hindry_2007_Generalized_Szpiro_Conjecture_All_Dimensions_v1.01.tex at
+    main commit 793d1ed2671184aae32562c04bbb91ef0922c2c7, 1,184 lines; also
+    posted at https://hexagonmath.org/2612.01591), Section 4 Proposition 4.1
+    (lines 671-708, eqs. (4.1)-(4.2)) and the g >= 2 tame conductor absorption
+    step (lines 895-903).
+- title: "Neron models for semiabelian varieties: Congruence and change of base field"
+  authors: [Ching-Li Chai]
+  id: 10.4310/AJM.2000.v4.n4.a1
+  type: paper
+  location: https://doi.org/10.4310/AJM.2000.v4.n4.a1
+  relationship: background
+  note: Origin of the base change conductor c_v for abelian and semiabelian varieties.
+- title: Jumps and monodromy of abelian varieties
+  authors: [Lars Halvard Halle, Johannes Nicaise]
+  id: 10.4171/dm/357
+  type: paper
+  location: https://doi.org/10.4171/dm/357
+  relationship: background
+  note: Background on base change conductor jumps and tame ramification of abelian varieties.
+- title: Endlichkeitssätze für abelsche Varietäten über Zahlkörpern
+  authors: [Gerd Faltings]
+  id: 10.1007/BF01388432
+  type: paper
+  location: https://doi.org/10.1007/BF01388432
+  relationship: background
+  note: Origin of the Faltings height for abelian varieties over number fields.
+- title: Good Reduction of Abelian Varieties
+  authors: [Jean-Pierre Serre, John Tate]
+  id: 10.2307/1970722
+  type: paper
+  location: https://doi.org/10.2307/1970722
+  relationship: background
+  note: Background on Neron-Ogg-Shafarevich and inertia action on l-adic Tate modules.
+related_formalizations:
+- id: lean/HindrySzpiro/Proofs/TraceDual.lean
+  relationship: extends
+  note: >-
+    Unifies and strengthens trace_dual_lattice_inclusion,
+    dvr_length_quotient_pow_uniformizer, dvr_quotient_length_le_rank_mul_delta,
+    tame_group_averaging_eq_fixedPoints, dvr_tame_quotient_length_le_q_mul_delta,
+    tame_conductor_budget_ge2, and prop_trace_dual into a single coordinate-free
+    pure-Mathlib theorem over QuotSMulTop pi M with zero custom definitions in
+    either RegistryChallenge.lean or RegistrySolution.lean.
+status:
+  completeness: partial
+  scope: >-
+    TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound alone is
+    compared. Both the compared statement and the proof use only Mathlib
+    definitions, zero custom interface structures, and zero custom axioms.
+    RegistrySolution imports only Mathlib. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library have
+    no open proofs or custom axioms. The 30 separate declarations of
+    HindrySzpiro (20 unconditional and 10 conditional on explicit external
+    interfaces) are separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      HindrySzpiro library and authored, proved, and packaged the standalone
+      TraceDualDVR theorem. Separate Google Gemini and OpenAI Codex sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem formalizes the pure commutative-algebra and
+    representation-theoretic core of Section 4 Proposition 4.1 (public v1.01
+    TeX lines 671-708, eqs. (4.1)-(4.2)) and the g >= 2 conductor absorption
+    step (lines 895-903). Specifically, in Part (1) the first inclusion
+    Tr(M) subseteq Lambda of eq. (4.2) and the trace-dual expansion enter as
+    explicit hypotheses (RegistryChallenge.lean lines 86-88), while the second
+    inclusion (pi^delta) . M subseteq Lambda_S and finite DVR length bound
+    follow; in Part (2) containment (pi^delta) . M subseteq Lambda_S, I-fixed
+    reduction image, and closure under I-orbit sums enter as hypotheses
+    (lines 106-109), delta = |I| - 1 and 2q <= a_v enter as explicit hypotheses
+    (lines 119 and 121), and only the final absorption clause assumes g >= 2. Neron models,
+    Weil restriction Res_{S/R}, the semiabelian special-fiber geometric
+    argument (lines 710-717, including the l-adic Tate-module injection
+    eq. (4.3) at lines 711-714 and derivation of 2q <= a_v at line 717; proof
+    ends at line 718), abelian varieties, Faltings/theta/Weil heights, Siegel
+    moduli spaces and toroidal compactifications, Theorem 1.1 (line 296),
+    Corollary 1.2 (line 309), Lemmas 3.1-3.3, Theorem 3.4, Remarks 3.5-3.6,
+    Section 5 (g = 1), and the 30 separate HindrySzpiro declarations remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked both parts of
+    TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound across edge
+    cases (g = 0, delta = 0, e = |I| >= 1, finite Module.length ruling out
+    top.toNat, a_v = 0 / 1 / >= 2, Smith normal form over arbitrary DVRs, and
+    the sharp rank-2 Z_3 involution example with q = 1, length = 1, c_v = 1/2)
+    against public v1.01 TeX lines 671-708 and 895-903.
+alignment:
+  namespace: TraceDualDVR
+  statements:
+  - source: >-
+      (1) Over any commutative ring extension R -> S with S a discrete valuation
+      ring, uniformizer pi (Irreducible pi), and any finite-rank free S-module M
+      (g = Module.finrank S M): taking Tr(M) subseteq Lambda (first inclusion of
+      eq. (4.2)) and the trace-dual expansion (pi^delta) . z = sum_i b_i . Tr(d_i . z)
+      as inputs, proves (pi^delta) . M subseteq Lambda_S = Submodule.span S Lambda
+      (second inclusion of eq. (4.2)), Module.length S (M / Lambda_S) <= g * delta,
+      and for e >= 1, 0 <= c_v <= g * delta / e where
+      c_v = (Module.length S (M / Lambda_S)).toNat / e (Proposition 4.1, lines
+      671-703).
+      (2) For any finite group I of tame order ((Fintype.card I : S / (pi)) != 0)
+      acting S-linearly on W = QuotSMulTop pi M and any Lambda_S subseteq M
+      satisfying (pi^delta) . M subseteq Lambda_S whose reduction image in W is
+      I-fixed and contains every I-orbit sum: proves im(Lambda_S -> W) = W^I,
+      Module.length S (M / Lambda_S) <= q * delta with q = g - finrank_kappa W^I,
+      c_v <= (1 - 1/e) * q when delta = |I| - 1 (e = |I|),
+      c_v <= (1 - 1/e) * (a_v / 2) under 2q <= a_v, and for g >= 2 and eps > 0,
+      a_v <= 1 -> q = 0 and c_v = 0, a_v >= 2 -> c_v <= a_v/2 <= (g/2)(a_v - 1),
+      and (if a_v = 0 then 0 else g/2 + eps) + c_v <= (g/2 + eps) * a_v
+      (Proposition 4.1 lines 705-708 and Section 4 lines 895-903).
+    lean: TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound
+    module: RegistryChallenge
+    status: proved

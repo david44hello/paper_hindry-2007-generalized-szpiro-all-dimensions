@@ -1,0 +1,35 @@
+id	paper_ref	tex_lines	lean_declaration	status	scope
+T01	§4 Prop. 4.1 (eqs. (4.1)-(4.2)) & g >= 2 absorption	671-708, 895-903	TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound	COMPARED	Sole compared standalone pure-Mathlib theorem (coordinate-free DVR trace-dual inclusion, quotient length, tame inertia averaging, Smith-normal-form rank bound, tame conductor bound, and g >= 2 absorption)
+C01	Eq. (2.2) / §2.2	401-409	HindrySzpiro.dim_params_properties	SUPPORTING	Unconditional pure-Mathlib (G = 8g, n_G = 24(4G+1) > 12G, 3|n_G, 8|n_G, 2|n_G, n_G >= 3)
+C02	§3.2 convex weights	600-608	HindrySzpiro.convex_slope_combination	SUPPORTING	Unconditional pure-Mathlib (positive convex weights w_1, w_2 summing to 1 for b_a)
+C03	Eq. (3.8) / §3.2	610-614	HindrySzpiro.exists_slope_params	SUPPORTING	Unconditional pure-Mathlib (existence of a >= 1, 0 < eta < 1 with (8a(1-eta)b_a)^-1 <= g/2 + eps)
+C04	§5 rational tolerance	969-979	HindrySzpiro.exists_elliptic_rational_eta	SUPPORTING	Unconditional pure-Mathlib (existence of rational eta in (0, 1/6) with rational eta' = eta/(1-eta) > 0 and (2-12eta)^-1 <= 1/2 + eps)
+C05	§3.1 Lem. 3.3 norm	561-564	HindrySzpiro.ell2_le_sqrt_card_mul_ellInf	SUPPORTING	Unconditional pure-Mathlib (finite-dimensional complex l_2 <= sqrt(N) l_inf norm bound; allows zero coordinates)
+C06	§3.1 Lem. 3.3 log norm	561-564	HindrySzpiro.log_ell2_le_log_ellInf	SUPPORTING	Unconditional pure-Mathlib (logarithmic form for any nonzero complex vector)
+C07	Eq. (3.4) / §3.1	515-522	HindrySzpiro.wild_different_exponent_bound	SUPPORTING	Unconditional pure-Mathlib (e_w - 1 + e_w e_vp v_p(e_w) <= e_w e_vp (1 + log_p D_G))
+C08	Eq. (4.2) / Prop. 4.1	690-703	HindrySzpiro.trace_dual_lattice_inclusion	SUPPORTING	Unconditional pure-Mathlib (abstract S-module trace-dual lattice inclusion t • Lambda' <= Lambda_S)
+C09	Eq. (4.2) / Prop. 4.1	699-702	HindrySzpiro.trace_dual_coord_inclusion	SUPPORTING	Unconditional pure-Mathlib (coordinate Fin g -> S specialization from ring-level trace-dual basis)
+C10	§4 Prop. 4.1 DVR length	703-708	HindrySzpiro.dvr_length_quotient_pow_uniformizer	SUPPORTING	Unconditional pure-Mathlib (Module.length S (S / (pi^k)) = k over any DVR)
+C11	Eq. (4.1) / Prop. 4.1	678-703	HindrySzpiro.dvr_quotient_length_le_rank_mul_delta	SUPPORTING	Unconditional pure-Mathlib (Module.length S (M / N) <= g * delta when pi^delta M <= N)
+C12	§4 Prop. 4.1 averaging	705-708	HindrySzpiro.tame_group_averaging_eq_fixedPoints	SUPPORTING	Unconditional pure-Mathlib (finite group averaging im(Lambda_S -> W) = W^I when |I| in kappa^x)
+C13	§4 Prop. 4.1 tame rank	705-708	HindrySzpiro.dvr_tame_quotient_length_le_q_mul_delta	SUPPORTING	Unconditional pure-Mathlib (Module.length S (M / N) <= q * delta via Smith normal form and redModImage finrank g - q)
+C14	§4 g >= 2 absorption	895-903	HindrySzpiro.tame_conductor_budget_ge2	SUPPORTING	Unconditional pure-Mathlib (a_v <= 1 => q = 0 & c_v = 0; a_v >= 2 => c_v <= a_v/2 <= (g/2)(a_v - 1); combined budget)
+C15	§4-§5 g = 1 crossover	910	HindrySzpiro.g1_crossover_fails	SUPPORTING	Unconditional pure-Mathlib (witness 2/2 > (1/2)(2-1) at g = 1, a_v = 2)
+C16	Eq. (5.2) / §5	946-955	HindrySzpiro.elliptic_local_ineq_v_ndiv_6	SUPPORTING	Unconditional pure-Mathlib (R_v + m_v - u_v - b_v <= a_v across good, multiplicative, and additive reduction)
+C17	§5 v | 6 bound	937-941	HindrySzpiro.elliptic_places_div_6_bound	SUPPORTING	Unconditional pure-Mathlib ((1/d_K) sum_{v|6} (1 + m_v) log N_v <= 25 log 2 + 19 log 3)
+C18	Lemma 3.1	454-468	HindrySzpiro.lem_empty_exc	SUPPORTING	Conditional on EmptyExcInput (Brunebarbe [Bru20a] strong hyperbolicity & toroidal pair interface)
+C19	Lemma 3.2 (eqs. (3.1)-(3.3))	470-541	HindrySzpiro.lem_disc_boundary	SUPPORTING	Conditional on DiscBoundaryData (Serre different bounds, NOS, and moduli contact support interface)
+C20	Lemma 3.3 (eq. (3.5))	543-574	HindrySzpiro.lem_hodge_height	SUPPORTING	Conditional on HodgeHeightInput (theta height, l_2-vs-l_inf height comparison, and Pazuki Thm. 1.1 interface)
+C21	Theorem 3.4 (eq. (3.6))	579-625	HindrySzpiro.thm_stable_szpiro	SUPPORTING	Conditional on StableSzpiroContext ([OAI26] Thm B & 14.1 preprint, [Bru20b] Arakelov slope preprint, Zarhin/moduli/height interfaces)
+C22	Remark 3.5	627-630	HindrySzpiro.rem_modularity_unsharp	SUPPORTING	Conditional on BaseModuliContext ([OAI26] preprint without [Bru20b]; unsharp linear slope m_G / (4 tau_0))
+C23	Corollary 1.2 (eqs. (1.3)-(1.6))	309-341, 632-655	HindrySzpiro.cor_master_gg	SUPPORTING	Conditional on StableSzpiroContext & GaoGuSemistableData ([OAI26], [Bru20b], [GG26] preprints; [dJS22]; covers Gao-Gu Conjs. 12.1 & 1.7)
+C24	Proposition 4.1 (eq. (4.1))	671-718	HindrySzpiro.prop_trace_dual	SUPPORTING	Conditional on DVR lattice containment, tame residue rank, and 2q <= a_v (Neron model, Weil restriction, and Tate injection outside Lean)
+C25	Theorem 1.1 (g >= 2, eq. (1.2))	296-303, 884-905	HindrySzpiro.thm_hindry_szpiro_ge2	SUPPORTING	Conditional on UnstableJumpContext ([OAI26], [Bru20b] preprints; elementary-divisor & Tate-rank interface)
+C26	Theorem 1.1 (g = 1, eq. (1.2))	296-303, 912-982	HindrySzpiro.thm_hindry_szpiro_g1	SUPPORTING	Conditional on EllipticSzpiroContext ([OAI26] Cor. 1.1 preprint, [Sil94], minimal-model & product-formula interface)
+C27	Theorem 1.1 (all g >= 1, eq. (1.2))	296-303	HindrySzpiro.thm_hindry_szpiro	SUPPORTING	Conditional on EllipticSzpiroContext (g = 1) & UnstableJumpContext (g >= 2)
+C28	Eq. (1.1) / §1	79-85, 305	HindrySzpiro.thm_hindry_orig_fixed_K	SUPPORTING	Unconditional numerical implication recovering unnormalized fixed-K Hindry inequality given the normalized bound hMain
+C29	Interface consistency (stable/elliptic)	—	HindrySzpiro.interfaces_nonvacuous_stable	SUPPORTING	Unconditional inhabited non-vacuity witnesses for EmptyExcInput, StableSzpiroContext + GaoGuSemistableData, and EllipticSzpiroContext
+C30	Interface consistency (g >= 2)	—	HindrySzpiro.interfaces_nonvacuous_unstable	SUPPORTING	Unconditional inhabited non-vacuity witness for UnstableJumpContext (g >= 2)
+N01	Remark 3.6	657-664		OUTSIDE	Direct principally polarized specialization without Zarhin's trick; not formalized
+N02	Effective constant claim for g = 1	357, 981		OUTSIDE	Effective computability of C_HS(1, d, eps); not formalized
+N03	Arithmetic-geometry realizations	374-445, 531-533, 553-569, 697-717, 913-962		OUTSIDE	Abelian varieties, Neron models, Weil restrictions, semiabelian special fibers, l-adic Tate injection eq. (4.3) (L711-714) and 2q <= a_v derivation (L717), Faltings/theta/Weil heights, Siegel moduli, toroidal compactifications; not formalized

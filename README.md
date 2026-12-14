@@ -1,19 +1,15 @@
-# Hindry's (2007) Generalized Szpiro Conjecture Holds in All Dimensions
+# Trace-dual DVR lattice inclusion, tame inertia averaging, and Smith-normal-form conductor bounds
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.01 (First version: December 12, 2026; This version: December 12, 2026)  
-**Zenodo DOI (v1.01):** [10.5281/zenodo.25143999](https://doi.org/10.5281/zenodo.25143999) ([all versions: 10.5281/zenodo.25143998](https://doi.org/10.5281/zenodo.25143998))  
-**Hexagon:** [hexagon:2612.01591](https://hexagonmath.org/2612.01591)  
+Both the compared statement and its standalone proof use only Mathlib definitions, zero custom interface structures, and zero custom axioms. Working completely coordinate-free over any discrete valuation ring `S` with uniformizer `π` (`Irreducible π`), residue field `κ = S ⧸ Ideal.span {π}`, and finite-rank free `S`-module `M` (`g = Module.finrank S M`, canonical residue vector space `W = QuotSMulTop π M = M ⧸ π M`), Lean proves the trace-dual lattice inclusion `(π ^ δ) • M ⊆ Λ_S` and general DVR quotient length bound `0 ≤ c_v ≤ g δ / e`, tame inertia group averaging `im(Λ_S → W) = W^I`, the Smith-normal-form elementary-divisor length bound `Module.length S (M ⧸ Λ_S) ≤ (g - dim_κ W^I) · δ`, the tame conductor refinement `c_v ≤ (1 - 1 / e)(a_v / 2)`, and the `g ≥ 2` conductor absorption budget, formalizing the pure commutative-algebra and representation-theoretic core of [Section 4 (Proposition 4.1, equations (4.1)–(4.2), and `g ≥ 2` conductor absorption)](https://doi.org/10.5281/zenodo.25143998) (also posted on [Hexagon](https://hexagonmath.org/2612.01591)).
 
-## Abstract
+| Component | Verified result |
+|---|---|
+| Trace-dual inclusion & general DVR length (Prop. 4.1, eqs. (4.2) & (4.1)) | Taking `Tr(M) ⊆ Λ` (first inclusion of eq. (4.2)) and the trace-dual expansion `(π ^ δ) • z = ∑ i, b_i • Tr (d_i • z)` as inputs, proves `(π ^ δ) • M ⊆ Λ_S = Submodule.span S Λ`, finite DVR length `Module.length S (M ⧸ Λ_S) ≤ g · δ` (justifying `.toNat` conversion to `ℝ`), and `0 ≤ c_v ≤ g · δ / e` for every `e ≥ 1`. |
+| Tame inertia averaging & SNF length bound (Prop. 4.1, lines 705–708) | For any finite group `I` of tame order (`(Fintype.card I : κ) ≠ 0`) acting `S`-linearly on `W = QuotSMulTop π M` and any `Λ_S ≤ M` containing `(π ^ δ) • M` with `I`-fixed reduction image containing all `I`-orbit sums, proves `im(Λ_S → W) = W^I` and `Module.length S (M ⧸ Λ_S) ≤ q · δ` via Smith normal form, where `q = g - Module.finrank κ W^I`. |
+| Tame conductor refinement & `g ≥ 2` absorption (eq. (4.1) & lines 895–903) | When `δ = Fintype.card I - 1` (`e = Fintype.card I`), proves `c_v ≤ (1 - 1 / e) · q` and, under the numerical hypothesis `2q ≤ a_v`, `c_v ≤ (1 - 1 / e)(a_v / 2)`; for `g ≥ 2` and `ε > 0`, proves `a_v ≤ 1 → q = 0 ∧ c_v = 0`, `a_v ≥ 2 → c_v ≤ a_v / 2 ≤ (g / 2)(a_v - 1)`, and `(if a_v = 0 then 0 else g / 2 + ε) + c_v ≤ (g / 2 + ε) · a_v`. |
 
-Building on the bounded-degree truncated Vojta inequality for projective pairs of log general type (OpenAI, December 2026 preprint), we prove Hindry's (2007) generalized Szpiro conjecture in every dimension g >= 1 without assuming semistability. For every number field of degree at most d, every ε > 0, and every g-dimensional abelian variety of arbitrary reduction type, both the unstable Néron and stable Faltings heights are bounded by (g/2 + ε) times the sum of the normalized field discriminant and normalized log-conductor, up to an additive constant depending only on g, d, ε. This achieves Hindry's conjectured leading slope uniformly in bounded degree and proves the generalized Szpiro conjectures of Gao and Gu (August 2026 preprint). The proof combines Brunebarbe's hyperbolicity and higher-dimensional Arakelov inequality on Siegel moduli spaces with tame different–boundary cancellation, a standalone trace-dual conductor bound for g >= 2, and an analysis of minimal Weierstrass invariants on P^1 \ {0, 1, ∞} for g = 1.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Contents
+The sole comparison covers `TraceDualDVR.trace_dual_dvr_length_and_tame_conductor_bound` (the commutative-algebra and representation-theoretic core of Proposition 4.1, [public `v1.01` TeX](https://github.com/david44hello/paper_hindry-2007-generalized-szpiro-all-dimensions/blob/793d1ed2671184aae32562c04bbb91ef0922c2c7/Goel_Hindry_2007_Generalized_Szpiro_Conjecture_All_Dimensions_v1.01.tex) lines 671–708, and the `g ≥ 2` tame conductor absorption step, lines 895–903). Néron models, Weil restriction `Res_{S/R}`, the semiabelian special-fiber geometric argument (lines 710–717, including the `ℓ`-adic Tate-module injection eq. (4.3) at lines 711–714 and derivation of `2q ≤ a_v` at line 717; proof ends at line 718), abelian varieties, Faltings/theta/Weil heights, Siegel moduli spaces and toroidal compactifications, Theorem 1.1 (line 296), Corollary 1.2 (line 309), Lemmas 3.1–3.3, Theorem 3.4, Remarks 3.5–3.6, and Section 5 (`g = 1`) remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 30 separate declarations in `HindrySzpiro` (20 unconditional and 10 conditional on explicit external interfaces).
 
-- `Goel_Hindry_2007_Generalized_Szpiro_Conjecture_All_Dimensions_v1.01.pdf` — Complete manuscript (20 pages, 2 figures, 1 table; Sections 1–6).
-- `Goel_Hindry_2007_Generalized_Szpiro_Conjecture_All_Dimensions_v1.01.tex` — Self-contained single-file LaTeX source (all vector figures inline).
-
-## Rights
-
-Copyright (C) Dave Goel 2026. All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
